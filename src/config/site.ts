@@ -30,6 +30,15 @@ export const site = {
 } as const
 
 /**
+ * The site is CLOSED to a single early-access signup page until
+ * NEXT_PUBLIC_SITE_OPEN=true. While closed, only the pages below stay reachable;
+ * everything else redirects to the signup page. Team preview: visit any URL
+ * with ?preview=<SITE_PREVIEW_KEY> (and ?preview=off to leave).
+ */
+export const siteOpen = process.env.NEXT_PUBLIC_SITE_OPEN === 'true'
+export const PAGES_OPEN_WHILE_CLOSED = ['/', '/privacy', '/terms', '/contact', '/shipping-returns']
+
+/**
  * Purchases stay OFF until NEXT_PUBLIC_STORE_LIVE=true is set in the environment.
  * While off: prices, cart and checkout are hidden, product pages read "Coming Soon",
  * and the checkout API refuses to create Stripe sessions.

@@ -10,10 +10,13 @@ interface Props {
   source: string
   /** "dark" sits on obsidian; "light" sits on ivory. */
   tone?: 'dark' | 'light'
+  /** Input above a full-width button, centred — used on the signup page. */
+  stacked?: boolean
+  placeholder?: string
   className?: string
 }
 
-export function EarlyAccessForm({ source, tone = 'dark', className = '' }: Props) {
+export function EarlyAccessForm({ source, tone = 'dark', stacked = false, placeholder = 'Email address', className = '' }: Props) {
   const id = useId()
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<Status>('idle')
@@ -46,7 +49,7 @@ export function EarlyAccessForm({ source, tone = 'dark', className = '' }: Props
 
   if (status === 'done') {
     return (
-      <div className={className} role="status" aria-live="polite">
+      <div className={`${stacked ? 'text-center' : ''} ${className}`} role="status" aria-live="polite">
         <p className={`font-mono text-[11px] tracking-[0.28em] uppercase ${light ? 'text-dbb-crimson' : 'text-dbb-steel'}`}>
           Early Access — Confirmed
         </p>
@@ -59,7 +62,7 @@ export function EarlyAccessForm({ source, tone = 'dark', className = '' }: Props
 
   return (
     <form onSubmit={onSubmit} className={className} noValidate>
-      <div className="flex flex-col sm:flex-row gap-3 sm:gap-0">
+      <div className={stacked ? 'flex flex-col gap-3' : 'flex flex-col sm:flex-row gap-3 sm:gap-0'}>
         <label htmlFor={`${id}-email`} className="sr-only">
           Email address
         </label>
@@ -70,27 +73,27 @@ export function EarlyAccessForm({ source, tone = 'dark', className = '' }: Props
           required
           autoComplete="email"
           inputMode="email"
-          placeholder="Email address"
+          placeholder={placeholder}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           aria-invalid={status === 'error'}
           aria-describedby={`${id}-msg`}
-          className={`flex-1 min-w-0 bg-transparent border px-5 py-4 font-body text-[15px] focus:outline-none transition-colors ${
+          className={`flex-1 min-w-0 bg-transparent border px-5 font-body focus:outline-none transition-colors ${
             light
               ? 'border-dbb-black/25 text-dbb-black placeholder:text-dbb-black/45 focus:border-dbb-black'
               : 'border-dbb-cream/25 text-dbb-cream placeholder:text-dbb-muted focus:border-dbb-cream'
-          } sm:border-r-0`}
+          } ${stacked ? 'py-[1.1rem] text-base' : 'py-4 text-[15px] sm:border-r-0'}`}
         />
         {/* Honeypot */}
         <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-        <button type="submit" disabled={status === 'loading'} className="btn-primary whitespace-nowrap">
+        <button type="submit" disabled={status === 'loading'} className={`btn-primary whitespace-nowrap ${stacked ? 'w-full !py-[1.15rem]' : ''}`}>
           {status === 'loading' ? 'Securing…' : 'Get Early Access'}
         </button>
       </div>
       <p
         id={`${id}-msg`}
         aria-live="polite"
-        className={`mt-3 min-h-[1.25rem] font-mono text-[11px] tracking-[0.12em] ${
+        className={`mt-3 min-h-[1.25rem] ${stacked ? 'text-center' : ''} font-mono text-[11px] tracking-[0.12em] ${
           status === 'error' ? (light ? 'text-dbb-crimson' : 'text-dbb-ash') : light ? 'text-dbb-black/55' : 'text-dbb-muted'
         }`}
       >

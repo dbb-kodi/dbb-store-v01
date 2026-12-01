@@ -1,6 +1,13 @@
 # DBB — THE DECISION
 
-Next.js 14 storefront for DBB. Pre-launch mode: early-access signup is live, purchases are off.
+Next.js 14 storefront for DBB.
+
+**Current state: closed.** Visitors see one signup page (`src/app/coming-soon/page.tsx`) that collects early-access emails.
+Only Contact, Shipping & Returns, Privacy and Terms stay reachable; everything else redirects to the signup page.
+
+- Team preview of the full site: set `SITE_PREVIEW_KEY`, then open `/?preview=<key>` (cookie lasts 30 days; `?preview=off` to leave).
+- Open the site: `NEXT_PUBLIC_SITE_OPEN=true` and redeploy.
+- Purchases stay off separately until `NEXT_PUBLIC_STORE_LIVE=true`.
 
 ```bash
 npm install

@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { ShoppingBag } from 'lucide-react'
 import { useCart } from '@/lib/store/cart'
-import { site, storeLive } from '@/config/site'
+import { site, siteOpen, storeLive } from '@/config/site'
 
 const links = [
   { href: '/collection', label: 'The Decision' },
@@ -21,9 +21,12 @@ export function Navbar() {
   const [mounted, setMounted] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  // While the site is closed only Contact is linked — unless this browser has a team preview cookie.
+  const [preview, setPreview] = useState(false)
 
   useEffect(() => {
     setMounted(true)
+    setPreview(document.cookie.split('; ').includes('dbb_preview_ui=1'))
     const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -40,6 +43,7 @@ export function Navbar() {
   }, [open])
 
   const itemCount = mounted ? count() : 0
+  const navLinks = siteOpen || preview ? links : links.filter((l) => l.href === '/contact')
 
   return (
     <header className="sticky top-0 z-40">
@@ -60,7 +64,7 @@ export function Navbar() {
           </Link>
 
           <div className="hidden md:flex items-center gap-12">
-            {links.map((l) => {
+            {navLinks.map((l) => {
               const active = pathname === l.href || pathname.startsWith(`${l.href}/`)
               return (
                 <Link
@@ -104,7 +108,7 @@ export function Navbar() {
       {open && (
         <div id="mobile-menu" className="md:hidden fixed inset-x-0 bottom-0 top-[100px] bg-dbb-black z-40 flex flex-col">
           <div className="frame flex-1 flex flex-col justify-center gap-2">
-            {[...links, { href: '/#early-access', label: 'Early Access' }].map((l, i) => (
+            {[...navLinks, { href: '/#early-access', label: 'Early Access' }].map((l, i) => (
               <Link
                 key={l.href}
                 href={l.href}

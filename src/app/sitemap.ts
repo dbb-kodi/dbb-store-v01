@@ -1,12 +1,12 @@
 // src/app/sitemap.ts
 import type { MetadataRoute } from 'next'
 import { getAllProducts } from '@/lib/data/catalog'
-import { site } from '@/config/site'
+import { site, siteOpen, PAGES_OPEN_WHILE_CLOSED } from '@/config/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
   const pages: Array<[string, number]> = [
-    ['', 1],
+    ['/', 1],
     ['/collection', 0.9],
     ['/about', 0.7],
     ['/contact', 0.5],
@@ -14,8 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/privacy', 0.2],
     ['/terms', 0.2],
   ]
+  // While closed, only list pages that actually resolve.
+  const visible = siteOpen ? pages : pages.filter(([path]) => PAGES_OPEN_WHILE_CLOSED.includes(path))
   return [
-    ...pages.map(([path, priority]) => ({ url: `${site.url}${path}`, lastModified: now, priority })),
-    ...getAllProducts().map((p) => ({ url: `${site.url}/collection/${p.slug}`, lastModified: now, priority: 0.8 })),
+    ...visible.map(([path, priority]) => ({ url: `${site.url}${path === '/' ? '' : path}`, lastModified: now, priority })),
+    ...(siteOpen
+      ? getAllProducts().map((p) => ({ url: `${site.url}/collection/${p.slug}`, lastModified: now, priority: 0.8 }))
+      : []),
   ]
 }
