@@ -5,17 +5,22 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     @apply bg-dbb-black text-dbb-cream font-body antialiased;
+    text-rendering: optimizeLegibility;
   }
   ::selection {
-    @apply bg-dbb-cream text-dbb-black;
+    @apply bg-dbb-crimson text-dbb-cream;
   }
-  /* Minimal scrollbar */
+  :focus-visible {
+    outline: 1px solid theme('colors.dbb.cream');
+    outline-offset: 3px;
+  }
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
     @apply bg-dbb-black;
@@ -23,46 +28,146 @@
   ::-webkit-scrollbar-thumb {
     @apply bg-dbb-border;
   }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @layer components {
-  /* Section eyebrow label */
-  .section-label {
-    @apply font-body text-xs tracking-[0.3em] uppercase text-dbb-muted mb-4;
+  /* Condensed, heavy display face — the brand voice. */
+  .font-display {
+    font-variation-settings: 'wdth' 62;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
   }
 
-  /* Primary button — white on black */
+  /* Section eyebrow — monospaced, like a film slate. */
+  .eyebrow {
+    @apply font-mono text-[11px] tracking-[0.28em] uppercase text-dbb-steel;
+  }
+
+  .frame {
+    @apply max-w-frame mx-auto px-6 sm:px-10 lg:px-16;
+  }
+
+  /* Primary — deep crimson, ivory text. Reserved for the main action. */
   .btn-primary {
-    @apply inline-flex items-center gap-2 bg-dbb-cream text-dbb-black font-body text-sm
-           font-semibold tracking-[0.15em] uppercase px-8 py-4
-           transition-all duration-300 hover:bg-dbb-ash;
+    @apply inline-flex items-center justify-center gap-3 bg-dbb-crimson text-dbb-cream font-mono text-xs
+           font-medium tracking-[0.24em] uppercase px-8 py-[1.05rem]
+           transition-colors duration-300 ease-cinematic hover:bg-dbb-crimson-deep
+           disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
-  /* Outline button */
+  /* Secondary — ivory hairline. */
   .btn-outline {
-    @apply inline-flex items-center gap-2 border border-dbb-border text-dbb-cream
-           font-body text-sm font-medium tracking-[0.15em] uppercase px-8 py-4
-           transition-all duration-300 hover:border-dbb-cream;
+    @apply inline-flex items-center justify-center gap-3 border border-dbb-cream/30 text-dbb-cream
+           font-mono text-xs font-medium tracking-[0.24em] uppercase px-8 py-4
+           transition-colors duration-300 ease-cinematic hover:border-dbb-cream;
   }
 
-  /* Admin form controls */
-  .admin-label {
-    @apply block font-body text-[11px] tracking-[0.2em] uppercase text-dbb-ash mb-2;
+  /* Text link with a drawn underline. */
+  .link-line {
+    @apply relative inline-flex items-center gap-2 font-mono text-xs tracking-[0.24em] uppercase text-dbb-cream;
   }
-  .admin-input {
-    @apply w-full bg-dbb-black border border-dbb-border text-dbb-cream font-body
-           text-sm px-4 py-3 focus:outline-none focus:border-dbb-cream
+  .link-line::after {
+    content: '';
+    @apply absolute left-0 -bottom-1.5 h-px w-full bg-current origin-left transition-transform duration-500 ease-cinematic;
+    transform: scaleX(0.35);
+  }
+  .link-line:hover::after {
+    transform: scaleX(1);
+  }
+
+  .field {
+    @apply w-full bg-transparent border border-dbb-border text-dbb-cream font-body
+           text-sm px-4 py-3.5 focus:outline-none focus:border-dbb-cream
            transition-colors placeholder:text-dbb-muted;
   }
-
-  /* Product card hover wrapper */
-  .product-card {
-    @apply transition-opacity duration-300;
+  .field-label {
+    @apply block font-mono text-[10px] tracking-[0.24em] uppercase text-dbb-steel mb-2;
   }
 
-  /* Nav link */
+  /* Admin aliases */
+  .admin-label {
+    @apply field-label;
+  }
+  .admin-input {
+    @apply field;
+  }
+
   .nav-link {
-    @apply font-body text-xs tracking-[0.2em] uppercase text-dbb-ash
-           hover:text-dbb-cream transition-colors duration-200;
+    @apply font-mono text-[11px] tracking-[0.24em] uppercase text-dbb-ash
+           hover:text-dbb-cream transition-colors duration-300;
+  }
+
+  /* Long-form legal / policy copy */
+  .prose-dbb {
+    @apply font-body text-[15px] leading-[1.8] text-dbb-ash;
+  }
+  .prose-dbb h2 {
+    @apply font-display text-3xl sm:text-4xl text-dbb-cream mt-16 mb-5 leading-none;
+  }
+  .prose-dbb h3 {
+    @apply font-mono text-xs tracking-[0.24em] uppercase text-dbb-cream mt-10 mb-3;
+  }
+  .prose-dbb p {
+    @apply mb-5;
+  }
+  .prose-dbb ul {
+    @apply mb-5 space-y-2;
+  }
+  .prose-dbb li {
+    @apply pl-5 relative;
+  }
+  .prose-dbb li::before {
+    content: '';
+    @apply absolute left-0 top-[0.8em] w-2 h-px bg-dbb-crimson;
+  }
+  .prose-dbb a {
+    @apply text-dbb-cream underline underline-offset-4 decoration-dbb-crimson hover:decoration-dbb-cream;
+  }
+  .prose-dbb strong {
+    @apply text-dbb-cream font-medium;
+  }
+}
+
+@layer utilities {
+  /* Scroll reveal — toggled by <Reveal>. Content is visible without JS. */
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .js .reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .js .reveal {
+    transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal:not(.is-visible) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Static film grain — a single tiny SVG, no gradients, no animation. */
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }

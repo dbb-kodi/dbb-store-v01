@@ -5,34 +5,59 @@ module.exports = {
     './src/components/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
+    // Sharp corners everywhere — no rounded radii in the system.
+    borderRadius: { none: '0', DEFAULT: '0', full: '9999px' },
     extend: {
       colors: {
         dbb: {
-          black: '#000000',
-          surface: '#111111',
-          elevated: '#1A1A1A',
-          border: '#2A2A2A',
-          muted: '#666666',
-          ash: '#999999',
-          cream: '#FFFFFF',
+          // 60% — Obsidian Black
+          black: '#0C0C0C',
+          surface: '#121212',
+          elevated: '#191919',
+          border: '#262626',
+          // 30% — Warm Ivory
+          cream: '#F2EFE8',
+          ivory: '#F2EFE8',
+          bone: '#E4E0D6',
+          // 10% — Deep Crimson (fills and accents; never small text on black)
+          crimson: '#8C1424',
+          'crimson-deep': '#6E0F1C',
+          // Steel Grey — secondary text and quiet UI
+          steel: '#8A8F96',
+          muted: '#6C7076',
+          ash: '#B5B2AB',
         },
       },
       fontFamily: {
-        display: ['var(--font-display)', 'Impact', 'sans-serif'],
-        body: ['var(--font-body)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'Arial Narrow', 'sans-serif'],
+        // Same Archivo family as display, at its normal width.
+        body: ['var(--font-display)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
-      fontSize: {
-        'display-lg': ['clamp(3rem, 8vw, 7rem)', { lineHeight: '0.95', letterSpacing: '0.02em' }],
-        'display-xl': ['clamp(4rem, 14vw, 13rem)', { lineHeight: '0.9', letterSpacing: '0.01em' }],
+      maxWidth: {
+        frame: '88rem',
+      },
+      transitionTimingFunction: {
+        cinematic: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       keyframes: {
-        marquee: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
+        'fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(14px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'line-in': {
+          '0%': { transform: 'scaleX(0)' },
+          '100%': { transform: 'scaleX(1)' },
+        },
+        pulse: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.25' },
         },
       },
       animation: {
-        marquee: 'marquee 30s linear infinite',
+        'fade-up': 'fade-up 1.1s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'line-in': 'line-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'rec-pulse': 'pulse 2.4s ease-in-out infinite',
       },
     },
   },

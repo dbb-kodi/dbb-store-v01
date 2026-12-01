@@ -1,69 +1,93 @@
 // src/lib/data/catalog.ts
-// Static mock catalog used while the Supabase backend is not connected.
-// Swap these reads for live queries later — shapes match src/types.
+// THE DECISION — collection catalog.
+// Static data until Supabase is connected; shapes match src/types and supabase/migrations.
+// Names, prices and stock are working values — confirm with the brand before launch.
 
-import type { Product, CommunityPost, Category } from '@/types'
+import type { Product, Category } from '@/types'
+import { site } from '@/config/site'
 
-// Inline SVG fallback — used only if no real image is assigned.
-export const placeholderImage = (text: string, w = 800, h = 1000) => {
-  const fontSize = Math.round(Math.min(w, h) / 8)
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="#111111"/><text x="50%" y="50%" font-family="Arial, sans-serif" font-size="${fontSize}" font-weight="bold" letter-spacing="2" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">${text}</text></svg>`
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`
-}
+const APPAREL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
 
-// Unsplash image helper — confirmed free-to-use stock photos.
-const unsplash = (id: string, w = 800, h = 1000) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=80`
-
-// Per-product image map (Unsplash photo IDs, all free to use under Unsplash License).
-const PRODUCT_IMAGES: Record<string, string> = {
-  'mindset-hoodie':       unsplash('1499972777470-6a932ea55420'),   // black hoodie flat lay
-  'no-excuses-hoodie':    unsplash('1612978322313-be209301e185'),   // black hoodie on rack
-  'built-different-tee':  unsplash('1564382225035-dbdf309682a6'),   // men's white tee
-  'the-movement-tee':     unsplash('1722310752951-4d459d28c678'),   // white tee on wall
-  'dbb-tee':              unsplash('1494578924983-b472e391e1fa'),   // person in black pullover
-  'dbb-cap':              unsplash('1678951671924-bd2c022382b0'),   // black beanie/cap product
-  'mindset-beanie':       unsplash('1606748294390-f6449e6c61ef'),   // black & white knit cap
-  'movement-tote':        unsplash('1583911201080-eb7064a15428'),   // black & white tote bag
-}
-
-// Lifestyle shots for categories and community grid.
-const LIFESTYLE = [
-  unsplash('1546863929-b9c543a2aec7', 600, 800),  // woman in black hoodie
-  unsplash('1719620293684-24c428bce8fb', 600, 800), // person black hoodie graphic
-  unsplash('1612978322313-be209301e185', 600, 800), // hoodie on rack
-  unsplash('1499972777470-6a932ea55420', 600, 800), // hoodie flat
-]
-
-const img = placeholderImage
-
-const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
-
-function makeVariants(slug: string): Product['variants'] {
-  return sizes.map((size, i) => ({
-    id: `${slug}-${size.toLowerCase()}`,
+function variants(slug: string, sizes: string[], stockPerSize: number, color = 'Obsidian'): Product['variants'] {
+  return sizes.map((size) => ({
+    id: `${slug}-${size.toLowerCase().replace(/\s+/g, '-')}`,
     size,
-    color: 'Black',
-    stock_qty: i === 0 ? 0 : 12 - i,
-    sku: `${slug.toUpperCase()}-${size}`,
+    color,
+    stock_qty: stockPerSize,
+    sku: `DBB-TD-${slug.toUpperCase()}-${size.replace(/\s+/g, '')}`,
   }))
 }
 
-const base: Array<Omit<Product, 'variants' | 'image_url'>> = [
-  { id: '1', name: 'Mindset Heavyweight Hoodie', slug: 'mindset-hoodie', description: 'A 450gsm heavyweight hoodie built to last. Boxy fit, dropped shoulders, embroidered DBB mark.', price: 120, category: 'hoodies', featured: true, active: true },
-  { id: '2', name: 'No Excuses Hoodie', slug: 'no-excuses-hoodie', description: 'Premium fleece-lined hoodie with a bold back print. Your daily reminder.', price: 110, category: 'hoodies', featured: true, active: true },
-  { id: '3', name: 'Built Different Tee', slug: 'built-different-tee', description: 'Heavyweight cotton tee with a relaxed drape. Screen-printed graphic.', price: 48, category: 'tees', featured: true, active: true },
-  { id: '4', name: 'The Movement Tee', slug: 'the-movement-tee', description: 'Garment-dyed essential tee. Soft hand-feel, structured collar.', price: 45, category: 'tees', featured: true, active: true },
-  { id: '5', name: 'Done Being Broke Tee', slug: 'dbb-tee', description: 'The statement piece. Oversized fit with chest and sleeve hits.', price: 50, category: 'tees', featured: false, active: true },
-  { id: '6', name: 'DBB Structured Cap', slug: 'dbb-cap', description: '6-panel structured cap with raised embroidery and adjustable strap.', price: 38, category: 'headwear', featured: true, active: true },
-  { id: '7', name: 'Mindset Beanie', slug: 'mindset-beanie', description: 'Ribbed cuffed beanie in heavyweight knit. One size.', price: 32, category: 'headwear', featured: false, active: true },
-  { id: '8', name: 'Movement Tote', slug: 'movement-tote', description: 'Heavy canvas tote with reinforced straps. Carry the mindset.', price: 28, category: 'accessories', featured: false, active: true },
+type Base = Omit<Product, 'variants' | 'collection' | 'image_url'> & {
+  sizes: string[]
+  stock: number
+  image_url?: string | null
+}
+
+const base: Base[] = [
+  {
+    id: 'td-01',
+    number: '01',
+    name: 'Decision Hoodie',
+    slug: 'decision-hoodie',
+    description: 'Heavyweight fleece. Boxed through the body, dropped through the shoulder. Built to be worn for years, not seasons.',
+    price: 140,
+    category: 'outerwear',
+    details: ['Heavyweight brushed fleece', 'Boxy fit, dropped shoulder', 'Double-lined hood'],
+    featured: true,
+    active: true,
+    sizes: APPAREL_SIZES,
+    stock: 0,
+  },
+  {
+    id: 'td-02',
+    number: '02',
+    name: 'Decision Tee',
+    slug: 'decision-tee',
+    description: 'A dense, structured tee with a clean drape. The foundation of everything else.',
+    price: 60,
+    category: 'tops',
+    details: ['Heavyweight cotton jersey', 'Relaxed fit', 'Ribbed crew neck'],
+    featured: true,
+    active: true,
+    sizes: APPAREL_SIZES,
+    stock: 0,
+  },
+  {
+    id: 'td-03',
+    number: '03',
+    name: 'Decision Long Sleeve',
+    slug: 'decision-long-sleeve',
+    description: 'Long sleeve in the same heavyweight jersey. Quiet on the front. The statement is on the back.',
+    price: 75,
+    category: 'tops',
+    details: ['Heavyweight cotton jersey', 'Relaxed fit', 'Back print'],
+    featured: true,
+    active: true,
+    sizes: APPAREL_SIZES,
+    stock: 0,
+  },
+  {
+    id: 'td-04',
+    number: '04',
+    name: 'Decision Cap',
+    slug: 'decision-cap',
+    description: 'Six-panel structured cap. Tonal embroidery. Nothing more than it needs to be.',
+    price: 45,
+    category: 'headwear',
+    details: ['Structured six-panel crown', 'Tonal embroidery', 'Adjustable strap'],
+    featured: true,
+    active: true,
+    sizes: ['One Size'],
+    stock: 0,
+  },
 ]
 
-export const PRODUCTS: Product[] = base.map((p) => ({
+export const PRODUCTS: Product[] = base.map(({ sizes, stock, image_url, ...p }) => ({
   ...p,
-  image_url: PRODUCT_IMAGES[p.slug] ?? img(p.name.split(' ')[0]),
-  variants: makeVariants(p.slug),
+  collection: site.collection.name,
+  image_url: image_url ?? null,
+  variants: variants(p.slug, sizes, stock),
 }))
 
 export function getAllProducts(): Product[] {
@@ -71,29 +95,25 @@ export function getAllProducts(): Product[] {
 }
 
 export function getFeaturedProducts(): Product[] {
-  return PRODUCTS.filter((p) => p.active && p.featured).slice(0, 4)
+  return PRODUCTS.filter((p) => p.active && p.featured)
 }
 
 export function getProductBySlug(slug: string): Product | undefined {
-  return PRODUCTS.find((p) => p.slug === slug)
+  return PRODUCTS.find((p) => p.slug === slug && p.active)
 }
 
-export function getRelatedProducts(slug: string, category: Category): Product[] {
-  return PRODUCTS.filter((p) => p.active && p.slug !== slug && p.category === category).slice(0, 4)
+export function getVariant(variantId: string): { product: Product; variant: Product['variants'][number] } | undefined {
+  for (const product of PRODUCTS) {
+    const variant = product.variants.find((v) => v.id === variantId)
+    if (variant) return { product, variant }
+  }
+  return undefined
 }
 
-export const CATEGORIES: Array<{ key: Category; label: string; image: string }> = [
-  { key: 'hoodies',     label: 'Hoodies',     image: unsplash('1499972777470-6a932ea55420', 600, 800) },
-  { key: 'tees',        label: 'Tees',        image: unsplash('1564382225035-dbdf309682a6', 600, 800) },
-  { key: 'headwear',    label: 'Headwear',    image: unsplash('1678951671924-bd2c022382b0', 600, 800) },
-  { key: 'accessories', label: 'Accessories', image: unsplash('1583911201080-eb7064a15428', 600, 800) },
-]
+export function getRelatedProducts(slug: string, _category?: Category): Product[] {
+  return PRODUCTS.filter((p) => p.active && p.slug !== slug).slice(0, 3)
+}
 
-export const COMMUNITY_POSTS: CommunityPost[] = Array.from({ length: 9 }).map((_, i) => ({
-  id: `post-${i + 1}`,
-  media_url: LIFESTYLE[i % LIFESTYLE.length].replace('600&h=800', '600&h=600'),
-  media_type: 'image',
-  caption: ['Built different.', 'No days off.', 'The mindset is the movement.', 'Stay dangerous.'][i % 4],
-  user_name: ['@marcus', '@jdot', '@simone', '@theo'][i % 4],
-  approved: true,
-}))
+export function totalStock(product: Product): number {
+  return product.variants.reduce((sum, v) => sum + v.stock_qty, 0)
+}

@@ -1,7 +1,7 @@
 // src/app/admin/layout.tsx
 import { AdminSidebar } from '@/components/admin/AdminSidebar'
 
-export const metadata = { title: 'Admin — DBB' }
+export const metadata = { title: 'Admin', robots: { index: false, follow: false } }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (

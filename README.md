@@ -1,0 +1,43 @@
+# DBB — THE DECISION
+
+Next.js 14 storefront for DBB. Pre-launch mode: early-access signup is live, purchases are off.
+
+```bash
+npm install
+cp .env.example .env.local   # fill in what you have
+npm run dev
+```
+
+## Where things live
+
+| What | File |
+| --- | --- |
+| Copy, announcement bar, contact email, Instagram / TikTok links | `src/config/site.ts` |
+| Hero film, "The Last $20" film, About image (photo/video slots) | `src/config/media.ts` |
+| Products, prices, sizes, stock | `src/lib/data/catalog.ts` (→ Supabase `products` / `variants` once connected) |
+| Shipping rates + free-shipping threshold | `src/lib/commerce/shipping.ts` |
+| Early-access confirmation email | `src/lib/email/templates.ts` |
+| Colours / type | `tailwind.config.js`, `src/styles/globals.css` |
+
+## Adding photography and film
+
+Put files in `public/media/` and set them in `src/config/media.ts`, e.g.
+
+```ts
+teaser: { src: '/media/last-20.mp4', type: 'video', poster: '/media/last-20.jpg', alt: '' },
+```
+
+Product photos: set `image_url` on the product in `catalog.ts` (or the Supabase row).
+Every slot keeps its aspect ratio, so the layout doesn't move when real media replaces the typography.
+
+## Turning things on
+
+1. **Early-access signup** — needs Resend (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`, verified `dbbclothing.com` domain)
+   and somewhere to store emails: Supabase (run `supabase/migrations/0001_commerce.sql`) and/or `RESEND_AUDIENCE_ID`.
+   Until then the form politely returns "opens shortly".
+2. **Analytics** — `NEXT_PUBLIC_GA_ID` (GA4) and `NEXT_PUBLIC_META_PIXEL_ID`. Signups fire GA4 `sign_up` and Meta `Lead`.
+3. **Admin** (`/admin`) — set `ADMIN_PASSWORD` (login user: `admin`). Without it, admin is only available in `npm run dev`.
+   The dashboard shows a launch checklist.
+4. **Going live** — set stock, add Stripe keys + webhook (`/api/stripe/webhook`, event `checkout.session.completed`),
+   then `NEXT_PUBLIC_STORE_LIVE=true` and redeploy. Prices, bag, size selection and checkout appear automatically;
+   prices and stock are re-checked on the server, and paid orders decrement inventory.

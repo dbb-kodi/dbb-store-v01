@@ -1,0 +1,37 @@
+// src/config/site.ts
+// Single source of truth for brand copy, links and launch switches.
+// Edit here — every page, the footer, SEO metadata and emails read from this file.
+
+export const site = {
+  name: 'DBB',
+  legalName: 'DBB Clothing',
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://dbbclothing.com').replace(/\/$/, ''),
+  domainLabel: 'dbbclothing.com',
+  description:
+    'DBB — The Decision. Everything changes when you decide. For those who know there’s more.',
+
+  collection: {
+    name: 'THE DECISION',
+    tagline: 'Everything changes when you decide.',
+  },
+
+  announcement: 'THE DECISION — COMING SOON',
+
+  contact: {
+    email: 'hello@dbbclothing.com',
+    supportEmail: 'support@dbbclothing.com',
+    responseTime: 'within 48 hours, Monday to Friday',
+  },
+
+  social: {
+    instagram: { label: 'Instagram', handle: '@dbbclothing', url: 'https://www.instagram.com/dbbclothing' },
+    tiktok: { label: 'TikTok', handle: '@dbbclothing', url: 'https://www.tiktok.com/@dbbclothing' },
+  },
+} as const
+
+/**
+ * Purchases stay OFF until NEXT_PUBLIC_STORE_LIVE=true is set in the environment.
+ * While off: prices, cart and checkout are hidden, product pages read "Coming Soon",
+ * and the checkout API refuses to create Stripe sessions.
+ */
+export const storeLive = process.env.NEXT_PUBLIC_STORE_LIVE === 'true'

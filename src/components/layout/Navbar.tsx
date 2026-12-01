@@ -1,87 +1,125 @@
 'use client'
 // src/components/layout/Navbar.tsx
+// Announcement bar + a three-link navigation. Cart appears only when the store is live.
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { ShoppingBag, Menu, X } from 'lucide-react'
+import { ShoppingBag } from 'lucide-react'
 import { useCart } from '@/lib/store/cart'
+import { site, storeLive } from '@/config/site'
 
 const links = [
-  { href: '/shop', label: 'Shop' },
-  { href: '/story', label: 'Story' },
-  { href: '/community', label: 'Community' },
+  { href: '/collection', label: 'The Decision' },
+  { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
 
 export function Navbar() {
+  const pathname = usePathname()
   const { count, openCart } = useCart()
   const [mounted, setMounted] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     setMounted(true)
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll)
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => setOpen(false), [pathname])
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
 
   const itemCount = mounted ? count() : 0
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${
-        scrolled ? 'bg-dbb-black/90 backdrop-blur-md border-b border-dbb-border' : 'bg-transparent'
-      }`}
-    >
-      <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="font-display text-3xl tracking-[0.2em] text-dbb-cream">
-          DBB
-        </Link>
+    <header className="sticky top-0 z-40">
+      <div className="bg-dbb-crimson text-dbb-cream">
+        <p className="frame h-9 flex items-center justify-center font-mono text-[10px] sm:text-[11px] tracking-[0.32em] uppercase">
+          {site.announcement}
+        </p>
+      </div>
 
-        <div className="hidden md:flex items-center gap-10">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className="nav-link">
-              {l.label}
+      <div
+        className={`bg-dbb-black transition-colors duration-500 border-b ${
+          scrolled || open ? 'border-dbb-border' : 'border-transparent'
+        }`}
+      >
+        <nav className="frame h-16 flex items-center justify-between" aria-label="Main">
+          <Link href="/" className="font-display text-[28px] leading-none tracking-[0.18em] text-dbb-cream" aria-label="DBB — home">
+            DBB
+          </Link>
+
+          <div className="hidden md:flex items-center gap-12">
+            {links.map((l) => {
+              const active = pathname === l.href || pathname.startsWith(`${l.href}/`)
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`nav-link ${active ? 'text-dbb-cream' : ''}`}
+                >
+                  {l.label}
+                </Link>
+              )
+            })}
+          </div>
+
+          <div className="flex items-center gap-6">
+            <Link href="/#early-access" className="hidden md:inline-flex nav-link text-dbb-cream">
+              Early Access
             </Link>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-5">
-          <button
-            onClick={openCart}
-            className="relative text-dbb-cream hover:text-dbb-ash transition-colors"
-            aria-label="Open cart"
-          >
-            <ShoppingBag size={20} />
-            {itemCount > 0 && (
-              <span className="absolute -top-2 -right-2 bg-dbb-cream text-dbb-black text-[10px] font-semibold w-4 h-4 flex items-center justify-center rounded-full">
-                {itemCount}
-              </span>
+            {storeLive && (
+              <button onClick={openCart} className="relative text-dbb-cream hover:text-dbb-ash transition-colors" aria-label={`Open bag (${itemCount})`}>
+                <ShoppingBag size={19} strokeWidth={1.5} />
+                {itemCount > 0 && (
+                  <span className="absolute -top-2 -right-2.5 bg-dbb-crimson text-dbb-cream font-mono text-[9px] min-w-4 h-4 px-1 flex items-center justify-center">
+                    {itemCount}
+                  </span>
+                )}
+              </button>
             )}
-          </button>
-          <button
-            onClick={() => setMobileOpen((v) => !v)}
-            className="md:hidden text-dbb-cream"
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
-      </nav>
-
-      {mobileOpen && (
-        <div className="md:hidden bg-dbb-black border-b border-dbb-border px-6 py-6 flex flex-col gap-5">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              onClick={() => setMobileOpen(false)}
-              className="nav-link text-base"
+            <button
+              onClick={() => setOpen((v) => !v)}
+              className="md:hidden font-mono text-[11px] tracking-[0.24em] uppercase text-dbb-cream py-2"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
             >
-              {l.label}
-            </Link>
-          ))}
+              {open ? 'Close' : 'Menu'}
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      {open && (
+        <div id="mobile-menu" className="md:hidden fixed inset-x-0 bottom-0 top-[100px] bg-dbb-black z-40 flex flex-col">
+          <div className="frame flex-1 flex flex-col justify-center gap-2">
+            {[...links, { href: '/#early-access', label: 'Early Access' }].map((l, i) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="font-display text-[clamp(3rem,15vw,5rem)] leading-[0.95] text-dbb-cream animate-fade-up"
+                style={{ animationDelay: `${i * 60}ms` }}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
+          <div className="frame py-8 flex gap-6 border-t border-dbb-border">
+            <a href={site.social.instagram.url} target="_blank" rel="noopener noreferrer" className="nav-link">Instagram</a>
+            <a href={site.social.tiktok.url} target="_blank" rel="noopener noreferrer" className="nav-link">TikTok</a>
+          </div>
         </div>
       )}
     </header>
