@@ -76,22 +76,23 @@ export async function POST(request: NextRequest) {
     if (existing.data) {
       stored = true
       isNew ??= false
-      if (segmentId) {
-        const { error } = await resend.contacts.segments.add({ email, segmentId })
-        if (error) console.error('Subscribe: Resend segment add failed', error)
-      }
     } else {
-      const { error } = await resend.contacts.create({
-        email,
-        unsubscribed: false,
-        ...(segmentId ? { segments: [{ id: segmentId }] } : {}),
-      })
+      const { error } = await resend.contacts.create({ email, unsubscribed: false })
       if (error) {
         console.error('Subscribe: Resend contact create failed', error)
       } else {
         stored = true
         isNew ??= true
       }
+    }
+
+    // Tag the contact with the early-access segment through its own endpoint, for new
+    // and existing contacts alike.
+    if (stored && segmentId) {
+      const { error } = await resend.contacts.segments.add({ email, segmentId })
+      if (error) console.error('Subscribe: Resend segment add failed', { segmentId, error })
+    } else if (!segmentId) {
+      console.warn('Subscribe: RESEND_SEGMENT_ID is not set — contact saved without a segment.')
     }
   }
 
