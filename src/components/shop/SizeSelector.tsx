@@ -11,26 +11,23 @@ interface Props {
 
 export function SizeSelector({ variants, selected, onChange }: Props) {
   return (
-    <div>
-      <div className="flex items-center justify-between mb-3">
-        <p className="font-body text-xs tracking-[0.2em] uppercase text-dbb-ash">Size</p>
-        <button className="font-body text-xs tracking-[0.15em] uppercase text-dbb-muted hover:text-dbb-cream underline transition-colors">
-          Size Guide
-        </button>
-      </div>
-      <div className="flex flex-wrap gap-2">
+    <fieldset>
+      <legend className="eyebrow mb-4">Size</legend>
+      <div className="grid grid-cols-6 gap-2 max-w-md">
         {variants.map((v) => {
           const isSelected = selected === v.size
-          const outOfStock = v.stock_qty === 0
-
+          const unavailable = v.stock_qty === 0
           return (
             <button
               key={v.id}
-              disabled={outOfStock}
-              onClick={() => !outOfStock && onChange(v.size)}
-              className={`w-12 h-12 font-body text-sm tracking-wider border transition-all duration-200 ${
-                outOfStock
-                  ? 'border-dbb-border text-dbb-border cursor-not-allowed line-through'
+              type="button"
+              disabled={unavailable}
+              aria-pressed={isSelected}
+              title={unavailable ? 'Coming soon' : undefined}
+              onClick={() => onChange(v.size)}
+              className={`h-12 font-mono text-xs tracking-wider border transition-colors duration-300 ${
+                unavailable
+                  ? 'border-dbb-border text-dbb-muted cursor-not-allowed'
                   : isSelected
                   ? 'border-dbb-cream bg-dbb-cream text-dbb-black'
                   : 'border-dbb-border text-dbb-cream hover:border-dbb-cream'
@@ -41,6 +38,6 @@ export function SizeSelector({ variants, selected, onChange }: Props) {
           )
         })}
       </div>
-    </div>
+    </fieldset>
   )
 }

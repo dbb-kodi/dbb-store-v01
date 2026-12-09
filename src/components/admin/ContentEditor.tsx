@@ -46,7 +46,7 @@ export function ContentEditor({ fields: initial }: { fields: Field[] }) {
 
       <div className="pt-4">
         <button onClick={handleSave} className="btn-primary">
-          SAVE CHANGES
+          Save Changes
         </button>
         <p className="font-body text-xs text-dbb-muted mt-3">
           Changes are local until Supabase is connected.
