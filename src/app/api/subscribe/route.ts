@@ -1,6 +1,7 @@
 // src/app/api/subscribe/route.ts
 // Early-access signup.
-//  1. Stores the address — Supabase `subscribers` table and/or a Resend Audience.
+//  1. Stores the address — as a Resend contact (added to RESEND_SEGMENT_ID when set)
+//     and/or the Supabase `subscribers` table.
 //  2. Sends the branded confirmation email via Resend (first signup only).
 // Needs at least one store configured; see .env.example.
 
@@ -35,18 +36,20 @@ export async function POST(request: NextRequest) {
 
   const supabase = createAdminClient()
   const resendKey = process.env.RESEND_API_KEY
-  const audienceId = process.env.RESEND_AUDIENCE_ID
+  // Resend replaced Audiences with Segments; old audience ids work as segment ids.
+  const segmentId = process.env.RESEND_SEGMENT_ID || process.env.RESEND_AUDIENCE_ID
   const from = process.env.RESEND_FROM_EMAIL
 
-  if (!supabase && !(resendKey && audienceId)) {
-    console.error('Subscribe: no subscriber store configured (Supabase or RESEND_AUDIENCE_ID).')
+  if (!supabase && !resendKey) {
+    console.error('Subscribe: no subscriber store configured (Supabase or RESEND_API_KEY).')
     return NextResponse.json(
       { message: 'Early access opens shortly. Please try again soon.' },
       { status: 503 }
     )
   }
 
-  let isNew = true
+  // null = unknown; the first store that answers decides whether this is a new signup.
+  let isNew: boolean | null = null
   let stored = false
 
   if (supabase) {
@@ -66,17 +69,37 @@ export async function POST(request: NextRequest) {
   const { Resend } = resendKey ? await import('resend') : { Resend: null }
   const resend = Resend && resendKey ? new Resend(resendKey) : null
 
-  if (resend && audienceId) {
-    const { error } = await resend.contacts.create({ audienceId, email, unsubscribed: false })
-    if (error) console.error('Subscribe: Resend audience add failed', error)
-    else stored = true
+  if (resend) {
+    // Contacts are global in Resend; look the address up first so a repeat signup
+    // doesn't fail or get a second confirmation email.
+    const existing = await resend.contacts.get({ email })
+    if (existing.data) {
+      stored = true
+      isNew ??= false
+      if (segmentId) {
+        const { error } = await resend.contacts.segments.add({ email, segmentId })
+        if (error) console.error('Subscribe: Resend segment add failed', error)
+      }
+    } else {
+      const { error } = await resend.contacts.create({
+        email,
+        unsubscribed: false,
+        ...(segmentId ? { segments: [{ id: segmentId }] } : {}),
+      })
+      if (error) {
+        console.error('Subscribe: Resend contact create failed', error)
+      } else {
+        stored = true
+        isNew ??= true
+      }
+    }
   }
 
   if (!stored) {
     return NextResponse.json({ message: 'Something went wrong. Please try again.' }, { status: 500 })
   }
 
-  if (resend && from && isNew) {
+  if (resend && from && isNew !== false) {
     const { subject, html, text } = earlyAccessEmail()
     const { error } = await resend.emails.send({
       from,

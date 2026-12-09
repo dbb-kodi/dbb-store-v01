@@ -42,8 +42,9 @@ Every slot keeps its aspect ratio, so the layout doesn't move when real media re
 
 ## Turning things on
 
-1. **Early-access signup** — needs Resend (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`, verified `dbbclothing.com` domain)
-   and somewhere to store emails: Supabase (run `supabase/migrations/0001_commerce.sql`) and/or `RESEND_AUDIENCE_ID`.
+1. **Early-access signup** — needs Resend: a Full access `RESEND_API_KEY` (signups are saved as Resend contacts),
+   `RESEND_FROM_EMAIL` on a verified `dbbclothing.com` domain, and optionally `RESEND_SEGMENT_ID` to tag them.
+   Supabase (`supabase/migrations/0001_commerce.sql`, `subscribers` table) is an optional second copy.
    Until then the form politely returns "opens shortly".
 2. **Analytics** — `NEXT_PUBLIC_GA_ID` (GA4) and `NEXT_PUBLIC_META_PIXEL_ID`. Signups fire GA4 `sign_up` and Meta `Lead`.
 3. **Admin** (`/admin`) — set `ADMIN_PASSWORD` (login user: `admin`). Without it, admin is only available in `npm run dev`.
