@@ -13,7 +13,7 @@ export function CollectionPreview() {
       <div className="frame">
         <Reveal className="grid gap-10 lg:grid-cols-12 lg:items-end mb-16 sm:mb-24">
           <div className="lg:col-span-8">
-            <p className="eyebrow mb-6">Collection 01 — {String(products.length).padStart(2, '0')} Pieces</p>
+            <p className="eyebrow mb-6">Collection 01 — {String(products.length).padStart(2, '0')} {products.length === 1 ? 'Piece' : 'Pieces'}</p>
             <h2 id="collection-title" className="font-display text-[clamp(4rem,14vw,12rem)] leading-[0.82] text-dbb-cream">
               {site.collection.name}
             </h2>
@@ -24,7 +24,7 @@ export function CollectionPreview() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12">
+        <div className={products.length === 1 ? 'max-w-xl' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12'}>
           {products.map((p, i) => (
             <Reveal key={p.id} delay={i * 90}>
               <ProductPlate product={p} />

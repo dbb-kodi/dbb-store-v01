@@ -5,6 +5,7 @@
 
 import type { Product, Category } from '@/types'
 import { site } from '@/config/site'
+import { media } from '@/config/media'
 
 const APPAREL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
 
@@ -25,61 +26,22 @@ type Base = Omit<Product, 'variants' | 'collection' | 'image_url'> & {
 }
 
 const base: Base[] = [
+  // First drop: the pants. More pieces follow later in THE DECISION.
   {
     id: 'td-01',
     number: '01',
-    name: 'Decision Hoodie',
-    slug: 'decision-hoodie',
-    description: 'Heavyweight fleece. Boxed through the body, dropped through the shoulder. Built to be worn for years, not seasons.',
-    price: 140,
-    category: 'outerwear',
-    details: ['Heavyweight brushed fleece', 'Boxy fit, dropped shoulder', 'Double-lined hood'],
+    name: 'Decision Pants',
+    slug: 'decision-pants',
+    description: 'Heavyweight pants with a clean, deliberate line. The first piece of THE DECISION.',
+    price: 120,
+    category: 'bottoms',
+    details: ['Heavyweight fabric', 'Relaxed straight leg', 'Tonal DBB detailing'],
     featured: true,
     active: true,
     sizes: APPAREL_SIZES,
     stock: 0,
-  },
-  {
-    id: 'td-02',
-    number: '02',
-    name: 'Decision Tee',
-    slug: 'decision-tee',
-    description: 'A dense, structured tee with a clean drape. The foundation of everything else.',
-    price: 60,
-    category: 'tops',
-    details: ['Heavyweight cotton jersey', 'Relaxed fit', 'Ribbed crew neck'],
-    featured: true,
-    active: true,
-    sizes: APPAREL_SIZES,
-    stock: 0,
-  },
-  {
-    id: 'td-03',
-    number: '03',
-    name: 'Decision Long Sleeve',
-    slug: 'decision-long-sleeve',
-    description: 'Long sleeve in the same heavyweight jersey. Quiet on the front. The statement is on the back.',
-    price: 75,
-    category: 'tops',
-    details: ['Heavyweight cotton jersey', 'Relaxed fit', 'Back print'],
-    featured: true,
-    active: true,
-    sizes: APPAREL_SIZES,
-    stock: 0,
-  },
-  {
-    id: 'td-04',
-    number: '04',
-    name: 'Decision Cap',
-    slug: 'decision-cap',
-    description: 'Six-panel structured cap. Tonal embroidery. Nothing more than it needs to be.',
-    price: 45,
-    category: 'headwear',
-    details: ['Structured six-panel crown', 'Tonal embroidery', 'Adjustable strap'],
-    featured: true,
-    active: true,
-    sizes: ['One Size'],
-    stock: 0,
+    // The pants photo set in src/config/media.ts (drop) doubles as the product image.
+    image_url: media.drop?.type === 'image' ? media.drop.src : null,
   },
 ]
 

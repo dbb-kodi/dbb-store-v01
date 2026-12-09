@@ -20,7 +20,7 @@ npm run dev
 | What | File |
 | --- | --- |
 | Copy, announcement bar, contact email, Instagram / TikTok links | `src/config/site.ts` |
-| Hero film, "The Last $20" film, About image (photo/video slots) | `src/config/media.ts` |
+| Pants photo (first drop), hero film, "The Last $20" film, About image | `src/config/media.ts` |
 | Products, prices, sizes, stock | `src/lib/data/catalog.ts` (→ Supabase `products` / `variants` once connected) |
 | Shipping rates + free-shipping threshold | `src/lib/commerce/shipping.ts` |
 | Early-access confirmation email | `src/lib/email/templates.ts` |
@@ -31,10 +31,13 @@ npm run dev
 Put files in `public/media/` and set them in `src/config/media.ts`, e.g.
 
 ```ts
+drop:   { src: '/media/pants.jpg', type: 'image', alt: 'DBB Decision Pants' },
 teaser: { src: '/media/last-20.mp4', type: 'video', poster: '/media/last-20.jpg', alt: '' },
 ```
 
-Product photos: set `image_url` on the product in `catalog.ts` (or the Supabase row).
+The first drop is the pants only. The `drop` photo appears on the signup page and is also used as the pants product
+image; the `teaser` film appears on the signup page and the home page. Unset slots stay hidden on the signup page.
+Keep web videos short and compressed (MP4/H.264, ideally under ~10 MB) with a poster image.
 Every slot keeps its aspect ratio, so the layout doesn't move when real media replaces the typography.
 
 ## Turning things on

@@ -1,7 +1,7 @@
 // src/types/index.ts
 // Shared domain types — independent of any backend
 
-export type Category = 'outerwear' | 'tops' | 'headwear'
+export type Category = 'bottoms' | 'outerwear' | 'tops' | 'headwear'
 
 export interface Variant {
   id: string

@@ -17,7 +17,7 @@ export default function CollectionPage() {
   return (
     <>
       <section className="frame pt-16 sm:pt-24 pb-20 sm:pb-28">
-        <p className="eyebrow mb-6 animate-fade-up">Collection 01 — {String(products.length).padStart(2, '0')} Pieces</p>
+        <p className="eyebrow mb-6 animate-fade-up">Collection 01 — {String(products.length).padStart(2, '0')} {products.length === 1 ? 'Piece' : 'Pieces'}</p>
         <h1 className="font-display text-[clamp(4rem,16vw,14rem)] leading-[0.8] text-dbb-cream animate-fade-up" style={{ animationDelay: '120ms' }}>
           {site.collection.name}
         </h1>
@@ -31,7 +31,7 @@ export default function CollectionPage() {
       </section>
 
       <section className="frame pb-28 sm:pb-40" aria-label="Pieces">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12">
+        <div className={products.length === 1 ? 'max-w-xl' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12'}>
           {products.map((p, i) => (
             <ProductPlate key={p.id} product={p} priority={i < 2} />
           ))}

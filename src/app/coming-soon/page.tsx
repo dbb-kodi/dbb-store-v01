@@ -6,6 +6,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { EarlyAccessForm } from '@/components/marketing/EarlyAccessForm'
 import { MeaningCard } from '@/components/marketing/MeaningCard'
+import { MediaFrame } from '@/components/ui/MediaFrame'
+import { media } from '@/config/media'
 import { site } from '@/config/site'
 
 export const metadata: Metadata = {
@@ -47,6 +49,17 @@ export default function ComingSoonPage() {
           </p>
         </section>
 
+        {/* First drop — the pants. Appears once media.drop is set. */}
+        {media.drop && (
+          <figure className="mt-16 sm:mt-24 w-full max-w-xl mx-auto animate-fade-up" style={{ animationDelay: '420ms' }}>
+            <MediaFrame asset={media.drop} aspect="4 / 5" priority sizes="(max-width: 640px) 100vw, 576px" className="border border-dbb-border" />
+            <figcaption className="mt-4 flex justify-between eyebrow">
+              <span>01 — {site.collection.name}</span>
+              <span>Coming Soon</span>
+            </figcaption>
+          </figure>
+        )}
+
         <div className="mt-16 sm:mt-24 w-full max-w-xl mx-auto animate-fade-up" style={{ animationDelay: '480ms' }}>
           <MeaningCard />
         </div>
@@ -59,10 +72,24 @@ export default function ComingSoonPage() {
           <EarlyAccessForm source="coming-soon" stacked placeholder="Your email address" className="mt-8 text-left" />
         </section>
 
-        <p className="mt-16 text-center font-mono text-[10px] tracking-[0.32em] uppercase text-dbb-steel flex items-center justify-center gap-2.5">
-          <span className="h-1.5 w-1.5 bg-dbb-crimson animate-rec-pulse" aria-hidden="true" />
-          The Last $20 — Coming Soon
-        </p>
+        {/* "THE LAST $20" film. Appears once media.teaser is set; until then, a one-line teaser. */}
+        {media.teaser ? (
+          <figure className="mt-20 sm:mt-28 w-full">
+            <MediaFrame asset={media.teaser} className="aspect-[4/5] sm:aspect-[2.39/1] border border-dbb-border" sizes="(max-width: 1024px) 100vw, 1024px" />
+            <figcaption className="mt-4 flex justify-between eyebrow">
+              <span className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 bg-dbb-crimson animate-rec-pulse" aria-hidden="true" />
+                The Last $20
+              </span>
+              <span>Coming Soon</span>
+            </figcaption>
+          </figure>
+        ) : (
+          <p className="mt-16 text-center font-mono text-[10px] tracking-[0.32em] uppercase text-dbb-steel flex items-center justify-center gap-2.5">
+            <span className="h-1.5 w-1.5 bg-dbb-crimson animate-rec-pulse" aria-hidden="true" />
+            The Last $20 — Coming Soon
+          </p>
+        )}
       </main>
 
       <footer className="border-t border-dbb-border">

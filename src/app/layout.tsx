@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: 'DBB',
-  keywords: ['DBB', 'DBB Clothing', 'The Decision', 'streetwear', 'premium streetwear', 'heavyweight hoodie', 'The Last $20'],
+  keywords: ['DBB', 'DBB Clothing', 'The Decision', 'streetwear', 'premium streetwear', 'heavyweight pants', 'The Last $20'],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',

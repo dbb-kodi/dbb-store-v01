@@ -13,11 +13,14 @@ export interface MediaAsset {
 
 export const media: {
   hero: MediaAsset | null
+  drop: MediaAsset | null
   teaser: MediaAsset | null
   about: MediaAsset | null
 } = {
   // Full-bleed hero behind "WE WERE NEVER MEANT TO SETTLE." e.g. { src: '/media/hero.mp4', type: 'video', poster: '/media/hero.jpg', alt: '' }
   hero: null,
+  // First drop — the pants. Shown on the signup page and home page. e.g. { src: '/media/pants.jpg', type: 'image', alt: 'DBB Decision Pants' }
+  drop: null,
   // "THE LAST $20" campaign film. Shown in a 2.39:1 cinematic frame.
   teaser: null,
   // Editorial image on the About page.

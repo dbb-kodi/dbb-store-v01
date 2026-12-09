@@ -84,12 +84,9 @@ alter table public.orders enable row level security;
 alter table public.order_items enable row level security;
 -- Orders are written by the webhook with the service-role key; no public access.
 
--- ── Seed: THE DECISION (stock starts at 0 — set real quantities before launch) ──
+-- ── Seed: THE DECISION — first drop is the pants (stock starts at 0 — set real quantities before launch) ──
 insert into public.products (id, number, name, slug, price, category, featured) values
-  ('td-01', '01', 'Decision Hoodie',      'decision-hoodie',      140, 'outerwear', true),
-  ('td-02', '02', 'Decision Tee',         'decision-tee',          60, 'tops',      true),
-  ('td-03', '03', 'Decision Long Sleeve', 'decision-long-sleeve',  75, 'tops',      true),
-  ('td-04', '04', 'Decision Cap',         'decision-cap',          45, 'headwear',  true)
+  ('td-01', '01', 'Decision Pants', 'decision-pants', 120, 'bottoms', true)
 on conflict (id) do nothing;
 
 insert into public.variants (id, product_id, size, color, stock_qty, sku)
@@ -97,9 +94,5 @@ select p.slug || '-' || lower(s.size), p.id, s.size, 'Obsidian', 0,
        'DBB-TD-' || upper(p.slug) || '-' || s.size
   from public.products p
   cross join (values ('XS'),('S'),('M'),('L'),('XL'),('XXL')) as s(size)
- where p.category <> 'headwear'
-on conflict (id) do nothing;
-
-insert into public.variants (id, product_id, size, color, stock_qty, sku)
-values ('decision-cap-one-size', 'td-04', 'One Size', 'Obsidian', 0, 'DBB-TD-DECISION-CAP-OneSize')
+ where p.id = 'td-01'
 on conflict (id) do nothing;
