@@ -5,7 +5,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { EarlyAccessForm } from '@/components/marketing/EarlyAccessForm'
-import { MeaningCard } from '@/components/marketing/MeaningCard'
 import { MediaFrame } from '@/components/ui/MediaFrame'
 import { media } from '@/config/media'
 import { site } from '@/config/site'
@@ -33,20 +32,22 @@ export default function ComingSoonPage() {
 
       <header className="flex justify-center pt-10 sm:pt-14">
         <span className="font-display text-[32px] leading-none tracking-[0.2em] text-dbb-cream" aria-label="DBB">
-          DBB
+          DBB.
         </span>
       </header>
 
       <main id="main" className="flex-1 w-full max-w-5xl mx-auto px-6 pt-16 sm:pt-24 pb-20 flex flex-col">
         <section className="text-center" aria-labelledby="cs-title">
-          <p className="eyebrow mb-6 animate-fade-up">{site.collection.name}</p>
-          <h1 id="cs-title" className="font-display text-[clamp(3rem,13.5vw,8.5rem)] leading-[0.84] text-dbb-cream">
-            <span className="block animate-fade-up" style={{ animationDelay: '120ms' }}>We were never</span>
-            <span className="block animate-fade-up" style={{ animationDelay: '240ms' }}>meant to settle.</span>
+          <p className="eyebrow mb-6 animate-fade-up">Chapter {site.chapter}</p>
+          <h1 id="cs-title" className="font-display text-[clamp(3rem,13.5vw,8.5rem)] leading-[0.84] text-dbb-cream animate-fade-up" style={{ animationDelay: '120ms' }}>
+            {site.collection.name}.
           </h1>
-          <p className="mt-6 font-body text-lg text-dbb-ash animate-fade-up" style={{ animationDelay: '360ms' }}>
-            For those who know there&rsquo;s more.
+          <p className="mt-6 font-body text-lg text-dbb-ash animate-fade-up" style={{ animationDelay: '240ms' }}>
+            We were never meant to settle.
           </p>
+          <a href="#early-access" className="btn-primary mt-10 w-full max-w-sm animate-fade-up" style={{ animationDelay: '360ms' }}>
+            Get Early Access <span aria-hidden="true">↗</span>
+          </a>
         </section>
 
         {/* First drop — the pants. Appears once media.drop is set. */}
@@ -60,40 +61,65 @@ export default function ComingSoonPage() {
           </figure>
         )}
 
-        <div className="mt-16 sm:mt-24 w-full max-w-xl mx-auto animate-fade-up" style={{ animationDelay: '480ms' }}>
-          <MeaningCard />
-        </div>
-
-        <section id="early-access" className="mt-16 sm:mt-20 w-full max-w-xl mx-auto text-center animate-fade-up" style={{ animationDelay: '600ms' }} aria-labelledby="cs-signup">
-          <h2 id="cs-signup" className="font-display text-[clamp(2rem,8vw,3.4rem)] leading-[0.9] text-dbb-cream">
-            Be part of the beginning.
-          </h2>
-          <p className="mt-4 font-body text-base text-dbb-ash">Early access. Exclusive releases.</p>
-          <EarlyAccessForm source="coming-soon" stacked placeholder="Your email address" className="mt-8 text-left" />
+        {/* Film 001. The film itself appears at the top of the card once media.teaser is set. */}
+        <section className="mt-16 sm:mt-24 w-full max-w-xl mx-auto bg-dbb-surface border border-dbb-border animate-fade-up" style={{ animationDelay: '480ms' }} aria-labelledby="cs-film">
+          {media.teaser && (
+            <MediaFrame asset={media.teaser} className="aspect-[4/5] sm:aspect-[2.39/1] border-b border-dbb-border" sizes="(max-width: 640px) 100vw, 576px" />
+          )}
+          <div className="px-6 py-10 sm:px-10 sm:py-12">
+            <div className="text-right">
+              <p className="eyebrow">Available Balance</p>
+              <p className="mt-2 font-display text-[clamp(2.4rem,9vw,3.4rem)] leading-none text-dbb-steel">{site.balance}</p>
+            </div>
+            <p className="eyebrow mt-14 flex items-center gap-2.5">
+              <span className="h-1.5 w-1.5 bg-dbb-crimson animate-rec-pulse" aria-hidden="true" />
+              DBB Presents — Film 001
+            </p>
+            <h2 id="cs-film" className="mt-5 font-display text-[clamp(2.6rem,11vw,4rem)] leading-[0.88] text-dbb-cream">
+              Nothing
+              <br />
+              to lose.
+            </h2>
+            <p className="mt-5 font-body text-lg leading-snug text-dbb-ash">
+              Almost nothing left.
+              <br />
+              Everything ahead.
+            </p>
+            <p className="eyebrow mt-6">Coming Soon</p>
+          </div>
         </section>
 
-        {/* "THE LAST $20" film. Appears once media.teaser is set; until then, a one-line teaser. */}
-        {media.teaser ? (
-          <figure className="mt-20 sm:mt-28 w-full">
-            <MediaFrame asset={media.teaser} className="aspect-[4/5] sm:aspect-[2.39/1] border border-dbb-border" sizes="(max-width: 1024px) 100vw, 1024px" />
-            <figcaption className="mt-4 flex justify-between eyebrow">
-              <span className="flex items-center gap-2.5">
-                <span className="h-1.5 w-1.5 bg-dbb-crimson animate-rec-pulse" aria-hidden="true" />
-                The Last $20
-              </span>
-              <span>Coming Soon</span>
-            </figcaption>
-          </figure>
-        ) : (
-          <p className="mt-16 text-center font-mono text-[10px] tracking-[0.32em] uppercase text-dbb-steel flex items-center justify-center gap-2.5">
-            <span className="h-1.5 w-1.5 bg-dbb-crimson animate-rec-pulse" aria-hidden="true" />
-            The Last $20 — Coming Soon
-          </p>
-        )}
+        <section className="mt-6 w-full max-w-xl mx-auto bg-dbb-cream px-6 py-12 sm:px-10 sm:py-14 text-center animate-fade-up" style={{ animationDelay: '560ms' }} aria-labelledby="cs-mentality">
+          <p className="font-mono text-[11px] tracking-[0.28em] uppercase text-dbb-black/55">The Mentality</p>
+          <h2 id="cs-mentality" className="mt-5 font-display text-[clamp(2.4rem,10vw,3.6rem)] leading-[0.9] text-dbb-black">
+            Being broke
+            <br />
+            was never
+            <br />
+            the plan.
+          </h2>
+          <p className="mt-5 font-body text-lg leading-snug text-dbb-black/65">Where we started is not where we end.</p>
+        </section>
+
+        <section id="early-access" className="mt-20 sm:mt-24 w-full max-w-xl mx-auto text-center animate-fade-up" style={{ animationDelay: '640ms' }} aria-labelledby="cs-signup">
+          <p className="eyebrow mb-5">Chapter {site.chapter} — Early Access</p>
+          <h2 id="cs-signup" className="font-display text-[clamp(2.4rem,10vw,3.6rem)] leading-[0.9] text-dbb-cream">
+            Before the
+            <br />
+            world knows.
+          </h2>
+          <p className="mt-4 font-body text-lg text-dbb-ash">Be part of what comes next.</p>
+          <EarlyAccessForm source="coming-soon" stacked placeholder="Your email address" cta="Join the First Release ↗" className="mt-8 text-left" />
+        </section>
       </main>
 
       <footer className="border-t border-dbb-border">
-        <div className="max-w-xl mx-auto px-6 py-8 flex flex-col items-center gap-5">
+        <div className="max-w-xl mx-auto px-6 py-10 flex flex-col items-center gap-5">
+          <div className="text-center">
+            <p className="font-display text-4xl leading-none text-dbb-cream">DBB.</p>
+            <p className="mt-4 eyebrow">Done Being Broke</p>
+            <p className="mt-2 eyebrow">Est. 2026</p>
+          </div>
           <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-7 gap-y-3">
             {links.map((l) =>
               l.external ? (

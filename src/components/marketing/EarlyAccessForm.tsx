@@ -13,10 +13,12 @@ interface Props {
   /** Input above a full-width button, centred — used on the signup page. */
   stacked?: boolean
   placeholder?: string
+  /** Submit button label. */
+  cta?: string
   className?: string
 }
 
-export function EarlyAccessForm({ source, tone = 'dark', stacked = false, placeholder = 'Email address', className = '' }: Props) {
+export function EarlyAccessForm({ source, tone = 'dark', stacked = false, placeholder = 'Email address', cta = 'Get Early Access', className = '' }: Props) {
   const id = useId()
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<Status>('idle')
@@ -87,7 +89,7 @@ export function EarlyAccessForm({ source, tone = 'dark', stacked = false, placeh
         {/* Honeypot */}
         <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
         <button type="submit" disabled={status === 'loading'} className={`btn-primary whitespace-nowrap ${stacked ? 'w-full !py-[1.15rem]' : ''}`}>
-          {status === 'loading' ? 'Securing…' : 'Get Early Access'}
+          {status === 'loading' ? 'Securing…' : cta}
         </button>
       </div>
       <p

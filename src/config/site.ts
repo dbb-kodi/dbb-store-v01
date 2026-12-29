@@ -15,6 +15,11 @@ export const site = {
     tagline: 'Everything changes when you decide.',
   },
 
+  // The chapter number and the "Available Balance" on the signup page.
+  // Both move as the brand grows: bump them here.
+  chapter: '001',
+  balance: '$0.35',
+
   announcement: 'THE DECISION — COMING SOON',
 
   contact: {

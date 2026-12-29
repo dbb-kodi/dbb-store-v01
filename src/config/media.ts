@@ -21,7 +21,7 @@ export const media: {
   hero: null,
   // First drop — the pants. Shown on the signup page and home page. e.g. { src: '/media/pants.jpg', type: 'image', alt: 'DBB Decision Pants' }
   drop: null,
-  // "THE LAST $20" campaign film. Shown in a 2.39:1 cinematic frame.
+  // "NOTHING TO LOSE." — Film 001. Shown in a 2.39:1 cinematic frame inside the film card.
   teaser: null,
   // Editorial image on the About page.
   about: null,
