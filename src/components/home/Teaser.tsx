@@ -1,5 +1,5 @@
 // src/components/home/Teaser.tsx
-// "THE LAST $20" — cinematic teaser in a 2.39:1 frame. Plays the campaign film once media.teaser is set.
+// "THE LAST $20" — cinematic teaser in a responsive frame. Plays the campaign film once media.teaser is set.
 
 import { MediaFrame } from '@/components/ui/MediaFrame'
 import { Reveal } from '@/components/ui/Reveal'
@@ -7,18 +7,18 @@ import { media } from '@/config/media'
 
 export function Teaser() {
   return (
-    <section className="bg-dbb-black pb-28 sm:pb-40" aria-labelledby="teaser-title">
+    <section className="bg-dbb-black pb-28 sm:pb-40" aria-label="A DBB Film">
       <div className="frame">
         <Reveal className="flex items-end justify-between gap-6 mb-6">
           <p className="eyebrow">A DBB Film</p>
-          <p className="eyebrow hidden sm:block">2.39 : 1</p>
+          <p className="eyebrow hidden sm:block">Film 001</p>
         </Reveal>
 
         <Reveal>
-          {/* Taller on phones so the title still reads; true scope ratio from sm up. */}
+          {/* Keep the wide still uncropped on desktop. */}
           <MediaFrame
             asset={media.teaser}
-            className="aspect-[4/5] sm:aspect-[2.39/1] border border-dbb-border"
+            className="aspect-[4/5] sm:aspect-[3/2] border border-dbb-border"
             sizes="(max-width: 1408px) 100vw, 1408px"
           >
             <TeaserCard />

@@ -1,7 +1,7 @@
 // src/components/home/Hero.tsx
 import Link from 'next/link'
 import { MediaFrame } from '@/components/ui/MediaFrame'
-import { media } from '@/config/media'
+import { campaign, media } from '@/config/media'
 import { site } from '@/config/site'
 
 const lines = ['We were', 'never meant', 'to settle.']
@@ -11,9 +11,8 @@ export function Hero() {
     <section className="relative isolate flex h-[calc(100svh-100px)] min-h-[620px] max-h-[1080px] flex-col overflow-hidden bg-dbb-black">
       {/* Reserved for the campaign hero film / still. */}
       <div className="absolute inset-0 -z-10" aria-hidden={!media.hero}>
-        <MediaFrame asset={media.hero} priority className="h-full w-full !bg-dbb-black">
-          {null}
-        </MediaFrame>
+        <MediaFrame asset={media.hero} priority className="hidden md:block h-full w-full [&_img]:object-[center_30%]" />
+        <MediaFrame asset={campaign.laundromat} className="md:hidden h-full w-full" />
         {media.hero && <div className="absolute inset-0 bg-dbb-black/55" />}
       </div>
 
@@ -34,9 +33,15 @@ export function Hero() {
           ))}
         </h1>
 
-        <div className="mt-10 sm:mt-14 h-px w-full bg-dbb-border origin-left animate-line-in" style={{ animationDelay: '600ms' }} />
+        <div
+          className="mt-10 sm:mt-14 h-px w-full bg-dbb-border origin-left animate-line-in"
+          style={{ animationDelay: '600ms' }}
+        />
 
-        <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between animate-fade-up" style={{ animationDelay: '750ms' }}>
+        <div
+          className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between animate-fade-up"
+          style={{ animationDelay: '750ms' }}
+        >
           <p className="font-body text-lg sm:text-xl text-dbb-ash max-w-sm leading-snug">
             For those who know there&rsquo;s more.
           </p>
