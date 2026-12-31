@@ -29,7 +29,7 @@ export const site = {
   },
 
   social: {
-    instagram: { label: 'Instagram', handle: '@dbb_world', url: 'https://www.instagram.com/dbb_world' },
+    instagram: { label: 'Instagram', handle: '@dbb_wxrld', url: 'https://www.instagram.com/dbb_wxrld' },
     tiktok: { label: 'TikTok', handle: '@dbb.world', url: 'https://www.tiktok.com/@dbb.world' },
   },
 } as const
