@@ -1,6 +1,6 @@
 // src/app/layout.tsx
 import type { Metadata, Viewport } from 'next'
-import { Archivo, IBM_Plex_Mono } from 'next/font/google'
+import { Barlow_Condensed, Space_Grotesk, Space_Mono } from 'next/font/google'
 import { Suspense } from 'react'
 import { Toaster } from 'react-hot-toast'
 import { Analytics } from '@/components/marketing/Analytics'
@@ -9,17 +9,22 @@ import { resolveTheme, themeVars } from '@/config/theme'
 import { getSettings } from '@/lib/settings'
 import '@/styles/globals.css'
 
-// One variable family for display (condensed via the wdth axis) and body.
-const archivo = Archivo({
+const display = Barlow_Condensed({
   subsets: ['latin'],
-  axes: ['wdth'],
+  weight: ['700', '800'],
   display: 'swap',
   variable: '--font-display',
 })
 
-const mono = IBM_Plex_Mono({
+const body = Space_Grotesk({
   subsets: ['latin'],
-  weight: ['400', '500'],
+  display: 'swap',
+  variable: '--font-body',
+})
+
+const mono = Space_Mono({
+  subsets: ['latin'],
+  weight: ['400', '700'],
   display: 'swap',
   variable: '--font-mono',
 })
@@ -77,7 +82,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const colors = resolveTheme((await getSettings())?.colors)
 
   return (
-    <html lang="en" className={`${archivo.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <head>
         <style id="dbb-theme" dangerouslySetInnerHTML={{ __html: `:root{${themeVars(colors)}}` }} />
         {/* Enables scroll reveals only when JS runs — content is never hidden without it. */}

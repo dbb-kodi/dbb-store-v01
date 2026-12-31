@@ -45,15 +45,14 @@
 @layer components {
   /* Condensed, heavy display face — the brand voice. */
   .font-display {
-    font-variation-settings: 'wdth' 62;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.018em;
   }
 
   /* Section eyebrow — monospaced, like a film slate. */
   .eyebrow {
-    @apply font-mono text-[11px] tracking-[0.28em] uppercase text-dbb-steel;
+    @apply font-mono text-[11px] tracking-[0.2em] uppercase text-dbb-steel;
   }
 
   .frame {
@@ -63,7 +62,7 @@
   /* Primary — accent fill. Reserved for the main action. */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-3 bg-dbb-accent text-dbb-on-accent font-mono text-xs
-           font-medium tracking-[0.24em] uppercase px-8 py-[1.05rem]
+           font-medium tracking-[0.16em] uppercase px-8 py-[1.05rem]
            transition-colors duration-300 ease-cinematic hover:bg-dbb-accent-hover
            disabled:opacity-50 disabled:cursor-not-allowed;
   }
@@ -71,13 +70,13 @@
   /* Secondary — hairline. */
   .btn-outline {
     @apply inline-flex items-center justify-center gap-3 border border-dbb-cream/30 text-dbb-cream
-           font-mono text-xs font-medium tracking-[0.24em] uppercase px-8 py-4
+           font-mono text-xs font-medium tracking-[0.16em] uppercase px-8 py-4
            transition-colors duration-300 ease-cinematic hover:border-dbb-cream;
   }
 
   /* Text link with a drawn underline. */
   .link-line {
-    @apply relative inline-flex items-center gap-2 font-mono text-xs tracking-[0.24em] uppercase text-dbb-cream;
+    @apply relative inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] uppercase text-dbb-cream;
   }
   .link-line::after {
     content: '';
@@ -94,7 +93,7 @@
            transition-colors placeholder:text-dbb-muted;
   }
   .field-label {
-    @apply block font-mono text-[10px] tracking-[0.24em] uppercase text-dbb-steel mb-2;
+    @apply block font-mono text-[10px] tracking-[0.16em] uppercase text-dbb-steel mb-2;
   }
 
   /* Admin aliases */
@@ -106,7 +105,7 @@
   }
 
   .nav-link {
-    @apply font-mono text-[11px] tracking-[0.24em] uppercase text-dbb-ash
+    @apply font-mono text-[11px] tracking-[0.16em] uppercase text-dbb-ash
            hover:text-dbb-cream transition-colors duration-300;
   }
 
@@ -118,7 +117,7 @@
     @apply font-display text-3xl sm:text-4xl text-dbb-cream mt-16 mb-5 leading-none;
   }
   .prose-dbb h3 {
-    @apply font-mono text-xs tracking-[0.24em] uppercase text-dbb-cream mt-10 mb-3;
+    @apply font-mono text-xs tracking-[0.16em] uppercase text-dbb-cream mt-10 mb-3;
   }
   .prose-dbb p {
     @apply mb-5;

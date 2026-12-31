@@ -22,8 +22,7 @@ module.exports = {
       },
       fontFamily: {
         display: ['var(--font-display)', 'Arial Narrow', 'sans-serif'],
-        // Same Archivo family as display, at its normal width.
-        body: ['var(--font-display)', 'system-ui', 'sans-serif'],
+        body: ['var(--font-body)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       maxWidth: {
