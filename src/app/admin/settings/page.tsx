@@ -9,8 +9,8 @@ export const metadata = { robots: { index: false, follow: false } }
 
 export default async function AdminSettingsPage() {
   const configured = !!(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY &&
+    (process.env.NEXT_PUBLIC_DBB_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL) &&
+    (process.env.NEXT_PUBLIC_DBB_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) &&
     process.env.SUPABASE_SERVICE_ROLE_KEY
   )
   const settings = await readSettings({ cache: 'no-store' })
@@ -26,8 +26,8 @@ export default async function AdminSettingsPage() {
       {!configured && (
         <Notice>
           Supabase is not connected, so these settings can&rsquo;t be saved yet. Add{' '}
-          <code className="font-mono text-dbb-cream">NEXT_PUBLIC_SUPABASE_URL</code>,{' '}
-          <code className="font-mono text-dbb-cream">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> and{' '}
+          <code className="font-mono text-dbb-cream">NEXT_PUBLIC_DBB_SUPABASE_URL</code>,{' '}
+          <code className="font-mono text-dbb-cream">NEXT_PUBLIC_DBB_SUPABASE_ANON_KEY</code> and{' '}
           <code className="font-mono text-dbb-cream">SUPABASE_SERVICE_ROLE_KEY</code> in Vercel, then redeploy.
         </Notice>
       )}

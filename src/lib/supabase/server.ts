@@ -8,8 +8,8 @@ import { cookies } from 'next/headers'
 type SupabaseClient = any
 
 export function createClient(): SupabaseClient {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  const url = (process.env.NEXT_PUBLIC_DBB_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL)
+  const key = (process.env.NEXT_PUBLIC_DBB_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
   if (!url || !key) return null
 
   const cookieStore = cookies()
@@ -33,7 +33,7 @@ export function createClient(): SupabaseClient {
 
 // Service-role client for secure server contexts (webhooks, admin routes)
 export function createAdminClient(): SupabaseClient {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const url = (process.env.NEXT_PUBLIC_DBB_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL)
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!url || !key) return null
 
