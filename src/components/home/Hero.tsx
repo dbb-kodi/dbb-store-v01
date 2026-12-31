@@ -20,7 +20,7 @@ export function Hero() {
       <div className="frame w-full flex items-center justify-between pt-8">
         <p className="eyebrow">DBB — {site.collection.name}</p>
         <p className="eyebrow flex items-center gap-2.5">
-          <span className="h-1.5 w-1.5 bg-dbb-crimson animate-rec-pulse" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 bg-dbb-accent animate-rec-pulse" aria-hidden="true" />
           Coming Soon
         </p>
       </div>

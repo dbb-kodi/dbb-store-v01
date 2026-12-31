@@ -3,13 +3,16 @@
 // renders consistently in Gmail, Apple Mail and Outlook.
 
 import { site } from '@/config/site'
+import { DEFAULT_THEME } from '@/config/theme'
 
+// Emails use the default palette (src/config/theme.ts); admin colour overrides apply to the site only.
 const C = {
-  black: '#0C0C0C',
-  ivory: '#F2EFE8',
-  crimson: '#8C1424',
-  steel: '#8A8F96',
-  line: '#262626',
+  black: DEFAULT_THEME.black,
+  ivory: DEFAULT_THEME.cream,
+  accent: DEFAULT_THEME.accent,
+  onAccent: DEFAULT_THEME['on-accent'],
+  steel: DEFAULT_THEME.steel,
+  line: DEFAULT_THEME.border,
 }
 
 const DISPLAY = `'Arial Narrow', 'Helvetica Neue', Arial, sans-serif`
@@ -59,14 +62,14 @@ export function earlyAccessEmail() {
     `
 <tr><td style="font-family:${MONO};font-size:11px;letter-spacing:4px;text-transform:uppercase;color:${C.steel};padding-bottom:20px;">Early Access — Confirmed</td></tr>
 <tr><td style="font-family:${DISPLAY};font-size:56px;line-height:52px;font-weight:800;color:${C.ivory};text-transform:uppercase;padding-bottom:28px;">${esc(collection.name)}</td></tr>
-<tr><td style="padding-bottom:32px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="width:56px;height:2px;background:${C.crimson};font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+<tr><td style="padding-bottom:32px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="width:56px;height:2px;background:${C.accent};font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
 <tr><td style="font-family:${BODY};font-size:16px;line-height:26px;color:${C.ivory};padding-bottom:20px;">${esc(collection.tagline)}</td></tr>
 <tr><td style="font-family:${BODY};font-size:15px;line-height:25px;color:${C.steel};padding-bottom:40px;">
 You made a decision. So did we. You&rsquo;re now on the early access list &mdash; when ${esc(collection.name)} opens, you&rsquo;ll know before anyone else. No noise until then.
 </td></tr>
 <tr><td style="padding-bottom:16px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-<td style="background:${C.crimson};"><a href="${site.url}" style="display:inline-block;padding:16px 32px;font-family:${MONO};font-size:11px;letter-spacing:4px;text-transform:uppercase;color:${C.ivory};text-decoration:none;">Visit DBB</a></td>
+<td style="background:${C.accent};"><a href="${site.url}" style="display:inline-block;padding:16px 32px;font-family:${MONO};font-size:11px;letter-spacing:4px;text-transform:uppercase;color:${C.onAccent};text-decoration:none;">Visit DBB</a></td>
 </tr></table>
 </td></tr>
 <tr><td style="font-family:${MONO};font-size:10px;letter-spacing:4px;text-transform:uppercase;color:${C.steel};padding-top:40px;">The Last $20 &mdash; Coming Soon</td></tr>

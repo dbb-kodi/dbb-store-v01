@@ -12,10 +12,10 @@
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    @apply bg-dbb-crimson text-dbb-cream;
+    @apply bg-dbb-accent text-dbb-on-accent;
   }
   :focus-visible {
-    outline: 1px solid theme('colors.dbb.cream');
+    outline: 1px solid rgb(var(--c-cream));
     outline-offset: 3px;
   }
   ::-webkit-scrollbar {
@@ -60,15 +60,15 @@
     @apply max-w-frame mx-auto px-6 sm:px-10 lg:px-16;
   }
 
-  /* Primary — deep crimson, ivory text. Reserved for the main action. */
+  /* Primary — accent fill. Reserved for the main action. */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-3 bg-dbb-crimson text-dbb-cream font-mono text-xs
+    @apply inline-flex items-center justify-center gap-3 bg-dbb-accent text-dbb-on-accent font-mono text-xs
            font-medium tracking-[0.24em] uppercase px-8 py-[1.05rem]
-           transition-colors duration-300 ease-cinematic hover:bg-dbb-crimson-deep
+           transition-colors duration-300 ease-cinematic hover:bg-dbb-accent-hover
            disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
-  /* Secondary — ivory hairline. */
+  /* Secondary — hairline. */
   .btn-outline {
     @apply inline-flex items-center justify-center gap-3 border border-dbb-cream/30 text-dbb-cream
            font-mono text-xs font-medium tracking-[0.24em] uppercase px-8 py-4
@@ -131,10 +131,10 @@
   }
   .prose-dbb li::before {
     content: '';
-    @apply absolute left-0 top-[0.8em] w-2 h-px bg-dbb-crimson;
+    @apply absolute left-0 top-[0.8em] w-2 h-px bg-dbb-accent;
   }
   .prose-dbb a {
-    @apply text-dbb-cream underline underline-offset-4 decoration-dbb-crimson hover:decoration-dbb-cream;
+    @apply text-dbb-cream underline underline-offset-4 decoration-dbb-accent hover:decoration-dbb-cream;
   }
   .prose-dbb strong {
     @apply text-dbb-cream font-medium;

@@ -8,7 +8,7 @@ type Status = 'idle' | 'loading' | 'done' | 'error'
 
 interface Props {
   source: string
-  /** "dark" sits on obsidian; "light" sits on ivory. */
+  /** "dark" sits on obsidian; "light" sits on a highlight block. */
   tone?: 'dark' | 'light'
   /** Input above a full-width button, centred — used on the signup page. */
   stacked?: boolean
@@ -52,10 +52,10 @@ export function EarlyAccessForm({ source, tone = 'dark', stacked = false, placeh
   if (status === 'done') {
     return (
       <div className={`${stacked ? 'text-center' : ''} ${className}`} role="status" aria-live="polite">
-        <p className={`font-mono text-[11px] tracking-[0.28em] uppercase ${light ? 'text-dbb-crimson' : 'text-dbb-steel'}`}>
+        <p className={`font-mono text-[11px] tracking-[0.28em] uppercase ${light ? 'text-dbb-on-block/55' : 'text-dbb-steel'}`}>
           Early Access — Confirmed
         </p>
-        <p className={`font-display text-3xl sm:text-4xl mt-3 leading-none ${light ? 'text-dbb-black' : 'text-dbb-cream'}`}>
+        <p className={`font-display text-3xl sm:text-4xl mt-3 leading-none ${light ? 'text-dbb-on-block' : 'text-dbb-cream'}`}>
           {message}
         </p>
       </div>
@@ -82,7 +82,7 @@ export function EarlyAccessForm({ source, tone = 'dark', stacked = false, placeh
           aria-describedby={`${id}-msg`}
           className={`flex-1 min-w-0 bg-transparent border px-5 font-body focus:outline-none transition-colors ${
             light
-              ? 'border-dbb-black/25 text-dbb-black placeholder:text-dbb-black/45 focus:border-dbb-black'
+              ? 'border-dbb-on-block/25 text-dbb-on-block placeholder:text-dbb-on-block/45 focus:border-dbb-on-block'
               : 'border-dbb-cream/25 text-dbb-cream placeholder:text-dbb-muted focus:border-dbb-cream'
           } ${stacked ? 'py-[1.1rem] text-base' : 'py-4 text-[15px] sm:border-r-0'}`}
         />
@@ -96,7 +96,7 @@ export function EarlyAccessForm({ source, tone = 'dark', stacked = false, placeh
         id={`${id}-msg`}
         aria-live="polite"
         className={`mt-3 min-h-[1.25rem] ${stacked ? 'text-center' : ''} font-mono text-[11px] tracking-[0.12em] ${
-          status === 'error' ? (light ? 'text-dbb-crimson' : 'text-dbb-ash') : light ? 'text-dbb-black/55' : 'text-dbb-muted'
+          status === 'error' ? (light ? 'text-dbb-on-block' : 'text-dbb-ash') : light ? 'text-dbb-on-block/55' : 'text-dbb-muted'
         }`}
       >
         {message || 'First access. No noise. Unsubscribe anytime.'}

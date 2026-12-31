@@ -38,7 +38,7 @@ export function ProductPlate({ product, priority = false }: { product: Product; 
           <p className="font-mono text-xs text-dbb-ash">${product.price.toFixed(0)}</p>
         ) : (
           <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-dbb-steel flex items-center gap-2 whitespace-nowrap">
-            <span className="h-1 w-1 bg-dbb-crimson" aria-hidden="true" />
+            <span className="h-1 w-1 bg-dbb-accent" aria-hidden="true" />
             Coming Soon
           </p>
         )}

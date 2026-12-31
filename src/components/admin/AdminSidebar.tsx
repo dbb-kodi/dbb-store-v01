@@ -1,10 +1,11 @@
 // src/components/admin/AdminSidebar.tsx
 import Link from 'next/link'
-import { LayoutDashboard, ShoppingBag, FileText, ArrowLeft } from 'lucide-react'
+import { LayoutDashboard, ShoppingBag, FileText, SlidersHorizontal, ArrowLeft } from 'lucide-react'
 
 const navItems = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/admin/products', label: 'Inventory', icon: ShoppingBag },
+  { href: '/admin/settings', label: 'Launch & Colours', icon: SlidersHorizontal },
   { href: '/admin/content', label: 'Content', icon: FileText },
 ]
 

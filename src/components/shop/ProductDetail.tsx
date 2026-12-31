@@ -27,7 +27,7 @@ export function ProductDetail({ product }: { product: Product }) {
         <p className="font-mono text-base text-dbb-cream mb-8">${product.price.toFixed(2)}</p>
       ) : (
         <p className="font-mono text-[11px] tracking-[0.28em] uppercase text-dbb-ash mb-8 flex items-center gap-2.5">
-          <span className="h-1.5 w-1.5 bg-dbb-crimson" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 bg-dbb-accent" aria-hidden="true" />
           Coming Soon
         </p>
       )}
@@ -56,7 +56,7 @@ export function ProductDetail({ product }: { product: Product }) {
           <ul className="flex flex-col gap-2.5">
             {product.details.map((d) => (
               <li key={d} className="font-body text-sm text-dbb-ash flex gap-4">
-                <span className="mt-[0.6em] h-px w-3 bg-dbb-crimson shrink-0" aria-hidden="true" />
+                <span className="mt-[0.6em] h-px w-3 bg-dbb-accent shrink-0" aria-hidden="true" />
                 {d}
               </li>
             ))}

@@ -26,7 +26,7 @@ const links = [
 export default function ComingSoonPage() {
   return (
     <div className="min-h-svh flex flex-col bg-dbb-black">
-      <p className="bg-dbb-crimson text-dbb-cream h-9 flex items-center justify-center font-mono text-[10px] sm:text-[11px] tracking-[0.32em] uppercase">
+      <p className="bg-dbb-accent text-dbb-on-accent h-9 flex items-center justify-center font-mono text-[10px] sm:text-[11px] tracking-[0.32em] uppercase">
         {site.announcement}
       </p>
 
@@ -72,7 +72,7 @@ export default function ComingSoonPage() {
               <p className="mt-2 font-display text-[clamp(2.4rem,9vw,3.4rem)] leading-none text-dbb-steel">{site.balance}</p>
             </div>
             <p className="eyebrow mt-14 flex items-center gap-2.5">
-              <span className="h-1.5 w-1.5 bg-dbb-crimson animate-rec-pulse" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 bg-dbb-accent animate-rec-pulse" aria-hidden="true" />
               DBB Presents — Film 001
             </p>
             <h2 id="cs-film" className="mt-5 font-display text-[clamp(2.6rem,11vw,4rem)] leading-[0.88] text-dbb-cream">
@@ -89,16 +89,16 @@ export default function ComingSoonPage() {
           </div>
         </section>
 
-        <section className="mt-6 w-full max-w-xl mx-auto bg-dbb-cream px-6 py-12 sm:px-10 sm:py-14 text-center animate-fade-up" style={{ animationDelay: '560ms' }} aria-labelledby="cs-mentality">
-          <p className="font-mono text-[11px] tracking-[0.28em] uppercase text-dbb-black/55">The Mentality</p>
-          <h2 id="cs-mentality" className="mt-5 font-display text-[clamp(2.4rem,10vw,3.6rem)] leading-[0.9] text-dbb-black">
+        <section className="mt-6 w-full max-w-xl mx-auto bg-dbb-block px-6 py-12 sm:px-10 sm:py-14 text-center animate-fade-up" style={{ animationDelay: '560ms' }} aria-labelledby="cs-mentality">
+          <p className="font-mono text-[11px] tracking-[0.28em] uppercase text-dbb-on-block/55">The Mentality</p>
+          <h2 id="cs-mentality" className="mt-5 font-display text-[clamp(2.4rem,10vw,3.6rem)] leading-[0.9] text-dbb-on-block">
             Being broke
             <br />
             was never
             <br />
             the plan.
           </h2>
-          <p className="mt-5 font-body text-lg leading-snug text-dbb-black/65">Where we started is not where we end.</p>
+          <p className="mt-5 font-body text-lg leading-snug text-dbb-on-block/65">Where we started is not where we end.</p>
         </section>
 
         <section id="early-access" className="mt-20 sm:mt-24 w-full max-w-xl mx-auto text-center animate-fade-up" style={{ animationDelay: '640ms' }} aria-labelledby="cs-signup">

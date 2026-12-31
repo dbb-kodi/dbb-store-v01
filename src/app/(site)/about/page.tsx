@@ -66,13 +66,13 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      <section className="bg-dbb-ivory text-dbb-black py-28 sm:py-36" aria-label="What we stand for">
+      <section className="bg-dbb-block text-dbb-on-block py-28 sm:py-36" aria-label="What we stand for">
         <div className="frame grid gap-16 md:grid-cols-3 md:gap-10">
           {principles.map((p, i) => (
             <Reveal key={p.n} delay={i * 110}>
-              <p className="font-mono text-[11px] tracking-[0.28em] text-dbb-crimson mb-6">{p.n}</p>
+              <p className="font-mono text-[11px] tracking-[0.28em] text-dbb-on-block/55 mb-6">{p.n}</p>
               <h2 className="font-display text-6xl leading-[0.85] mb-6">{p.title}</h2>
-              <p className="font-body text-base leading-relaxed text-dbb-black/75 max-w-sm">{p.body}</p>
+              <p className="font-body text-base leading-relaxed text-dbb-on-block/75 max-w-sm">{p.body}</p>
             </Reveal>
           ))}
         </div>

@@ -43,7 +43,7 @@ export default function ContactPage() {
           </dl>
           <p className="font-body text-sm text-dbb-muted mt-10 leading-relaxed">
             We reply {site.contact.responseTime}. For order questions, see{' '}
-            <Link href="/shipping-returns" className="text-dbb-ash underline underline-offset-4 decoration-dbb-crimson">Shipping &amp; Returns</Link>{' '}
+            <Link href="/shipping-returns" className="text-dbb-ash underline underline-offset-4 decoration-dbb-accent">Shipping &amp; Returns</Link>{' '}
             first.
           </p>
         </div>

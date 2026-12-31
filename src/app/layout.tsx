@@ -5,6 +5,8 @@ import { Suspense } from 'react'
 import { Toaster } from 'react-hot-toast'
 import { Analytics } from '@/components/marketing/Analytics'
 import { site } from '@/config/site'
+import { resolveTheme, themeVars } from '@/config/theme'
+import { getSettings } from '@/lib/settings'
 import '@/styles/globals.css'
 
 // One variable family for display (condensed via the wdth axis) and body.
@@ -49,11 +51,14 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 }
 
-export const viewport: Viewport = {
-  themeColor: '#0C0C0C',
-  colorScheme: 'dark',
-  width: 'device-width',
-  initialScale: 1,
+export async function generateViewport(): Promise<Viewport> {
+  const colors = resolveTheme((await getSettings())?.colors)
+  return {
+    themeColor: colors.black,
+    colorScheme: 'dark',
+    width: 'device-width',
+    initialScale: 1,
+  }
 }
 
 const orgJsonLd = {
@@ -67,10 +72,14 @@ const orgJsonLd = {
   sameAs: [site.social.instagram.url, site.social.tiktok.url],
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // The palette: code defaults + colours saved in /admin/settings (hex-validated, so safe to inline).
+  const colors = resolveTheme((await getSettings())?.colors)
+
   return (
     <html lang="en" className={`${archivo.variable} ${mono.variable}`}>
       <head>
+        <style id="dbb-theme" dangerouslySetInnerHTML={{ __html: `:root{${themeVars(colors)}}` }} />
         {/* Enables scroll reveals only when JS runs — content is never hidden without it. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
@@ -84,9 +93,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           position="bottom-center"
           toastOptions={{
             style: {
-              background: '#0C0C0C',
-              color: '#F2EFE8',
-              border: '1px solid #262626',
+              background: 'rgb(var(--c-black))',
+              color: 'rgb(var(--c-cream))',
+              border: '1px solid rgb(var(--c-border))',
               borderRadius: 0,
               fontSize: '13px',
             },

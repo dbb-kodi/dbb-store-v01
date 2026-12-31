@@ -8,25 +8,17 @@ module.exports = {
     // Sharp corners everywhere — no rounded radii in the system.
     borderRadius: { none: '0', DEFAULT: '0', full: '9999px' },
     extend: {
+      // Every brand colour is a CSS variable (channels, so /opacity modifiers work).
+      // Values and labels: src/config/theme.ts; live overrides: /admin/settings.
       colors: {
-        dbb: {
-          // 60% — Obsidian Black
-          black: '#0C0C0C',
-          surface: '#121212',
-          elevated: '#191919',
-          border: '#262626',
-          // 30% — Warm Ivory
-          cream: '#F2EFE8',
-          ivory: '#F2EFE8',
-          bone: '#E4E0D6',
-          // 10% — Deep Crimson (fills and accents; never small text on black)
-          crimson: '#8C1424',
-          'crimson-deep': '#6E0F1C',
-          // Steel Grey — secondary text and quiet UI
-          steel: '#8A8F96',
-          muted: '#6C7076',
-          ash: '#B5B2AB',
-        },
+        dbb: Object.fromEntries(
+          [
+            'black', 'surface', 'elevated', 'border',
+            'cream', 'ash', 'steel', 'muted',
+            'accent', 'accent-hover', 'on-accent',
+            'block', 'on-block',
+          ].map((key) => [key, `rgb(var(--c-${key}) / <alpha-value>)`])
+        ),
       },
       fontFamily: {
         display: ['var(--font-display)', 'Arial Narrow', 'sans-serif'],

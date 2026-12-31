@@ -29,18 +29,24 @@ export const site = {
   },
 
   social: {
-    instagram: { label: 'Instagram', handle: '@dbbclothing', url: 'https://www.instagram.com/dbbclothing' },
-    tiktok: { label: 'TikTok', handle: '@dbbclothing', url: 'https://www.tiktok.com/@dbbclothing' },
+    instagram: { label: 'Instagram', handle: '@dbb_world', url: 'https://www.instagram.com/dbb_world' },
+    tiktok: { label: 'TikTok', handle: '@dbb.world', url: 'https://www.tiktok.com/@dbb.world' },
   },
 } as const
 
 /**
- * The site is CLOSED to a single early-access signup page until
- * NEXT_PUBLIC_SITE_OPEN=true. While closed, only the pages below stay reachable;
+ * The site is CLOSED to a single early-access signup page until it is opened with the
+ * switch in /admin/settings. NEXT_PUBLIC_SITE_OPEN=true is the fallback default, used
+ * until that switch has been saved once (or when Supabase is not configured). While closed, only the pages below stay reachable;
  * everything else redirects to the signup page. Team preview: visit any URL
  * with ?preview=<SITE_PREVIEW_KEY> (and ?preview=off to leave).
  */
 export const siteOpen = process.env.NEXT_PUBLIC_SITE_OPEN === 'true'
+
+/** The effective open/closed state: the admin switch when set, else the env default. */
+export function resolveSiteOpen(saved: boolean | null | undefined): boolean {
+  return saved ?? siteOpen
+}
 export const PAGES_OPEN_WHILE_CLOSED = ['/', '/privacy', '/terms', '/contact', '/shipping-returns']
 
 /**

@@ -24,7 +24,7 @@ export default function CollectionPage() {
         <div className="mt-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 animate-fade-up" style={{ animationDelay: '240ms' }}>
           <p className="font-body text-xl sm:text-2xl text-dbb-cream max-w-md leading-snug">{site.collection.tagline}</p>
           <p className="eyebrow flex items-center gap-2.5">
-            <span className="h-1.5 w-1.5 bg-dbb-crimson" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 bg-dbb-accent" aria-hidden="true" />
             Coming Soon
           </p>
         </div>

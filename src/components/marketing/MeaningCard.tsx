@@ -27,7 +27,7 @@ export function MeaningCard() {
           Discover the meaning behind DBB.
           <span
             aria-hidden="true"
-            className={`font-mono text-dbb-crimson transition-transform duration-500 ease-cinematic ${open ? 'rotate-45' : ''}`}
+            className={`font-mono text-dbb-accent transition-transform duration-500 ease-cinematic ${open ? 'rotate-45' : ''}`}
           >
             +
           </span>
@@ -53,7 +53,7 @@ export function MeaningCard() {
                 ['Evolution', 'Who you were is a starting point, not a sentence.'],
               ].map(([title, line]) => (
                 <li key={title} className="flex gap-4">
-                  <span className="mt-[0.7em] h-px w-3 shrink-0 bg-dbb-crimson" aria-hidden="true" />
+                  <span className="mt-[0.7em] h-px w-3 shrink-0 bg-dbb-accent" aria-hidden="true" />
                   <span>
                     <span className="font-mono text-[11px] tracking-[0.24em] uppercase text-dbb-cream mr-2">{title}</span>
                     {line}

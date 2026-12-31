@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { ShoppingBag } from 'lucide-react'
 import { useCart } from '@/lib/store/cart'
-import { site, siteOpen, storeLive } from '@/config/site'
+import { site, storeLive } from '@/config/site'
 
 const links = [
   { href: '/collection', label: 'The Decision' },
@@ -15,7 +15,8 @@ const links = [
   { href: '/contact', label: 'Contact' },
 ]
 
-export function Navbar() {
+/** `siteOpen` is the effective launch switch, resolved on the server by the site layout. */
+export function Navbar({ siteOpen }: { siteOpen: boolean }) {
   const pathname = usePathname()
   const { count, openCart } = useCart()
   const [mounted, setMounted] = useState(false)
@@ -47,7 +48,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40">
-      <div className="bg-dbb-crimson text-dbb-cream">
+      <div className="bg-dbb-accent text-dbb-on-accent">
         <p className="frame h-9 flex items-center justify-center font-mono text-[10px] sm:text-[11px] tracking-[0.32em] uppercase">
           {site.announcement}
         </p>
@@ -87,7 +88,7 @@ export function Navbar() {
               <button onClick={openCart} className="relative text-dbb-cream hover:text-dbb-ash transition-colors" aria-label={`Open bag (${itemCount})`}>
                 <ShoppingBag size={19} strokeWidth={1.5} />
                 {itemCount > 0 && (
-                  <span className="absolute -top-2 -right-2.5 bg-dbb-crimson text-dbb-cream font-mono text-[9px] min-w-4 h-4 px-1 flex items-center justify-center">
+                  <span className="absolute -top-2 -right-2.5 bg-dbb-accent text-dbb-on-accent font-mono text-[9px] min-w-4 h-4 px-1 flex items-center justify-center">
                     {itemCount}
                   </span>
                 )}

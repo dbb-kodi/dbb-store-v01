@@ -1,9 +1,11 @@
 // src/app/sitemap.ts
 import type { MetadataRoute } from 'next'
 import { getAllProducts } from '@/lib/data/catalog'
-import { site, siteOpen, PAGES_OPEN_WHILE_CLOSED } from '@/config/site'
+import { site, resolveSiteOpen, PAGES_OPEN_WHILE_CLOSED } from '@/config/site'
+import { getSettings } from '@/lib/settings'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const siteOpen = resolveSiteOpen((await getSettings())?.siteOpen)
   const now = new Date()
   const pages: Array<[string, number]> = [
     ['/', 1],

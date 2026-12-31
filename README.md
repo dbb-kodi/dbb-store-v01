@@ -6,7 +6,8 @@ Next.js 14 storefront for DBB.
 Only Contact, Shipping & Returns, Privacy and Terms stay reachable; everything else redirects to the signup page.
 
 - Team preview of the full site: set `SITE_PREVIEW_KEY`, then open `/?preview=<key>` (cookie lasts 30 days; `?preview=off` to leave).
-- Open the site: `NEXT_PUBLIC_SITE_OPEN=true` and redeploy.
+- Open the site: **Admin → Launch & Colours → Full website** (needs Supabase). No redeploy.
+  `NEXT_PUBLIC_SITE_OPEN` is only the default until that switch is first saved.
 - Purchases stay off separately until `NEXT_PUBLIC_STORE_LIVE=true`.
 
 ```bash
@@ -24,7 +25,8 @@ npm run dev
 | Products, prices, sizes, stock | `src/lib/data/catalog.ts` (→ Supabase `products` / `variants` once connected) |
 | Shipping rates + free-shipping threshold | `src/lib/commerce/shipping.ts` |
 | Early-access confirmation email | `src/lib/email/templates.ts` |
-| Colours / type | `tailwind.config.js`, `src/styles/globals.css` |
+| Colours | **Admin → Launch & Colours** (hex codes, live); defaults in `src/config/theme.ts` |
+| Type, components | `tailwind.config.js`, `src/styles/globals.css` |
 
 ## Adding photography and film
 
@@ -48,7 +50,9 @@ Every slot keeps its aspect ratio, so the layout doesn't move when real media re
    Until then the form politely returns "opens shortly".
 2. **Analytics** — `NEXT_PUBLIC_GA_ID` (GA4) and `NEXT_PUBLIC_META_PIXEL_ID`. Signups fire GA4 `sign_up` and Meta `Lead`.
 3. **Admin** (`/admin`) — set `ADMIN_PASSWORD` (login user: `admin`). Without it, admin is only available in `npm run dev`.
-   The dashboard shows a launch checklist.
+   The dashboard shows a launch checklist. **Launch & Colours** switches between the signup page and the full
+   website and sets the palette; it needs Supabase (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+   `SUPABASE_SERVICE_ROLE_KEY`) with `supabase/migrations/0001_commerce.sql` and `0002_site_settings.sql` run.
 4. **Going live** — set stock, add Stripe keys + webhook (`/api/stripe/webhook`, event `checkout.session.completed`),
    then `NEXT_PUBLIC_STORE_LIVE=true` and redeploy. Prices, bag, size selection and checkout appear automatically;
    prices and stock are re-checked on the server, and paid orders decrement inventory.

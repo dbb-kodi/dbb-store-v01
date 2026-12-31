@@ -34,7 +34,7 @@ function TeaserCard() {
     <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-8">
       <div className="flex justify-between font-mono text-[10px] tracking-[0.28em] uppercase text-dbb-steel">
         <span className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 bg-dbb-crimson animate-rec-pulse" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 bg-dbb-accent animate-rec-pulse" aria-hidden="true" />
           Film 01
         </span>
         <span>00:00:20:00</span>

@@ -14,7 +14,7 @@ export default function CheckoutSuccessPage() {
   return (
     <section className="frame min-h-[70vh] flex flex-col justify-center py-24">
       <p className="eyebrow mb-6 flex items-center gap-2.5">
-        <span className="h-1.5 w-1.5 bg-dbb-crimson" aria-hidden="true" />
+        <span className="h-1.5 w-1.5 bg-dbb-accent" aria-hidden="true" />
         Order Confirmed
       </p>
       <h1 className="font-display text-[clamp(3.4rem,10vw,8rem)] leading-[0.84] text-dbb-cream">Decision made.</h1>
